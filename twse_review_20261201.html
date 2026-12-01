@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股盤後回顧 2026-12-01</title>
+<style>
+:root{
+  --bg:#f4f4f1; --card:#fcfcfb; --fg:#0b0b0b; --fg2:#52514e; --line:#e2e1dc;
+  --up:#d03b3b; --down:#0ca30c; --flat:#52514e;
+  --hit:#d03b3b; --part:#b8860b; --miss:#0ca30c;
+  --chipbg:rgba(0,0,0,.045);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131312; --card:#1a1a19; --fg:#ffffff; --fg2:#c3c2b7; --line:#33332f;
+    --up:#e66767; --down:#3cbf3c; --flat:#c3c2b7;
+    --hit:#e66767; --part:#d7b35a; --miss:#3cbf3c;
+    --chipbg:rgba(255,255,255,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131312; --card:#1a1a19; --fg:#ffffff; --fg2:#c3c2b7; --line:#33332f;
+  --up:#e66767; --down:#3cbf3c; --flat:#c3c2b7;
+  --hit:#e66767; --part:#d7b35a; --miss:#3cbf3c;
+  --chipbg:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size:15px; line-height:1.72; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1000px; margin:0 auto; padding:32px 16px 72px}
+h1{font-size:25px; line-height:1.3; margin:0 0 6px; letter-spacing:-.01em}
+h2{font-size:18px; margin:36px 0 12px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:9px}
+h2 .n{font-size:12px; color:var(--fg2); font-weight:600; font-variant-numeric:tabular-nums}
+h3{font-size:14.5px; margin:20px 0 8px; color:var(--fg)}
+p{margin:0 0 11px}
+.sub{color:var(--fg2); font-size:13px; margin:0 0 22px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:0 0 16px}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.muted{color:var(--fg2)}
+small{font-size:12.5px}
+
+.verdict{font-size:16.5px; line-height:1.62; margin:0 0 16px}
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.kpi{background:var(--card); padding:13px 15px}
+.kpi .k{font-size:11.5px; color:var(--fg2); letter-spacing:.03em; margin-bottom:3px}
+.kpi .v{font-size:19px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.3}
+.kpi .d{font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--fg2)}
+
+table{width:100%; border-collapse:collapse; font-size:13.5px; margin:4px 0 6px}
+th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:11.5px; color:var(--fg2); font-weight:600; letter-spacing:.03em; white-space:nowrap}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.tscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
+.tag{display:inline-block; font-size:11.5px; font-weight:650; padding:1px 8px; border-radius:999px; white-space:nowrap; border:1px solid currentColor}
+.t-hit{color:var(--hit)} .t-part{color:var(--part)} .t-miss{color:var(--miss)}
+.t-na{color:var(--fg2)}
+
+.two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+ul{margin:0 0 11px; padding-left:19px} li{margin:0 0 7px}
+.timeline{list-style:none; padding:0; margin:0}
+.timeline li{display:grid; grid-template-columns:76px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:none}
+.timeline .t{font-variant-numeric:tabular-nums; font-weight:650; font-size:13px; color:var(--fg2)}
+.warn{border-left:3px solid var(--part); padding-left:13px; margin:14px 0; color:var(--fg2); font-size:13.5px}
+.chip{display:inline-block; background:var(--chipbg); border-radius:6px; padding:1px 7px; font-size:12.5px; font-variant-numeric:tabular-nums; margin:0 3px 3px 0}
+hr{border:none; border-top:1px solid var(--line); margin:30px 0}
+.foot{font-size:12.5px; color:var(--fg2); line-height:1.7}
+.foot a{color:inherit}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 56px}
+  h1{font-size:21px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .card{padding:16px 15px}
+  table{font-size:12.5px}
+  th,td{padding:8px 7px}
+  .timeline li{grid-template-columns:62px 1fr; gap:9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>台股盤後回顧 — 2026 年 12 月 1 日（週二）</h1>
+<p class="sub">晨報預估 vs 今日實際收盤對帳 ｜ 資料時點：台北時間 2026-12-01 15:0x ｜ 預估值逐字取自 Notion「每日預估追蹤」12/01 列（晨報 07:5x 寫入），非事後重建</p>
+
+<!-- 1. 總評卡 -->
+<h2><span class="n">01</span>總評</h2>
+<div class="card">
+  <p class="verdict">
+    <strong>方向對、幅度錯、尾盤救回。</strong>晨報定調「震盪」、收盤估 40,200～41,700，實際收 <span class="num up">41,540.04</span>（<span class="num up">+420.49</span>、<span class="num up">+1.02%</span>）<strong>落在區間內</strong>；台積電估「平」、實際就是<strong>平盤 2,280 元</strong>，開收雙命中。但盤中一度衝到 <span class="num up">42,291.20</span>（<span class="num up">+2.85%</span>），比晨報列的最高壓力 41,489（夜盤高）<strong>多出 802 點</strong> — 晨報把「夜盤看完美股仍收黑」當主訊號而壓低上緣，是今日最大落差。收盤能落回區間，是尾盤台積電自 2,335 被壓回平盤、大盤自高點回吐 751 點的結果，<strong>不是方法正確</strong>。
+  </p>
+  <div class="kpis">
+    <div class="kpi"><div class="k">加權指數</div><div class="v num up">41,540.04</div><div class="d num up">+420.49　+1.02%</div></div>
+    <div class="kpi"><div class="k">台積電 2330</div><div class="v num flat">2,280</div><div class="d num flat">0.00　平盤</div></div>
+    <div class="kpi"><div class="k">外資買賣超</div><div class="v muted" style="font-size:16px">查不到</div><div class="d">14:30 尚未公布</div></div>
+    <div class="kpi"><div class="k">已確認 7 檔持股</div><div class="v num up">+3.35%</div><div class="d num">跑贏大盤 2.33pp</div></div>
+  </div>
+  <div class="warn">
+    <strong>資料缺口（請先看這段）：</strong>今日三大法人買賣超在 14:30 執行時各媒體與證交所皆未刊出，Notion「外資買賣超(億)」欄位留空（連續第二天此欄無法對帳）。持股 12 檔中僅 <strong>7 檔</strong>取得今日收盤價；<strong>2368 金像電、2376 技嘉、2449 京元電子、3231 緯創、6412 群電</strong> 查不到，未以族群平均冒充，其 Notion 收盤日維持 2026-11-30。
+  </div>
+</div>
+
+<!-- 2. 晨報估計 vs 實際 -->
+<h2><span class="n">02</span>晨報估計 vs 今日實際 — 逐項對照</h2>
+<div class="card">
+<div class="tscroll">
+<table>
+  <thead><tr>
+    <th>項目</th><th>晨報預估（Notion 原文）</th><th class="num">實際</th><th>判定</th><th>說明</th>
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td><strong>定調</strong></td>
+    <td>震盪<br><small class="muted">收盤估區間 40,200～41,700</small></td>
+    <td class="num up">+1.02%<br><small class="muted">高低差 1,172.63</small></td>
+    <td><span class="tag t-part">部分</span></td>
+    <td>高低差千點確屬震盪，但收盤落在機率僅 30% 的「情境一・延續挑戰前高」（41,250～41,700），而非主情境二（45%）。盤中最高 +2.85% 非「震盪」可涵蓋。</td>
+  </tr>
+  <tr>
+    <td><strong>加權開盤</strong></td>
+    <td>40,850～41,150<br><small class="muted">中值 41,000</small></td>
+    <td class="num">41,118.57</td>
+    <td><span class="tag t-hit">命中</span></td>
+    <td>區間內偏上緣，距中值 +118.57。對前收僅 −0.98 點（−0.002%），幾乎開平。夜盤定開盤的方法有效。</td>
+  </tr>
+  <tr>
+    <td><strong>盤中高</strong></td>
+    <td>壓力 41,208（11/30 高）<br>41,489（夜盤高）<br><small class="muted">明寫「不追夜盤高」</small></td>
+    <td class="num up">42,291.20</td>
+    <td><span class="tag t-miss">落差</span></td>
+    <td><strong>今日最大落差項。</strong>較夜盤高多 802.20 點、較 11/30 高多 1,083.20 點。晨報主動壓低上緣的三個理由（急漲回吐、MSCI 隔日賣壓、外資期貨加空）盤中全未兌現。</td>
+  </tr>
+  <tr>
+    <td><strong>加權收盤</strong></td>
+    <td>40,200～41,700</td>
+    <td class="num up">41,540.04</td>
+    <td><span class="tag t-hit">命中</span></td>
+    <td>在區間內。但須註記：尾盤自 42,291.20 回吐 751.16 點才落回區間，若無尾盤賣壓將落在區間外，不可據此認定上緣設定正確。</td>
+  </tr>
+  <tr>
+    <td><strong>台積電</strong></td>
+    <td>開盤 2,250～2,290（中值 2,267）<br>收盤方向：平</td>
+    <td class="num">開 2,270<br>收 2,280<br><small class="muted">高 2,335 低 2,270</small></td>
+    <td><span class="tag t-hit">命中</span></td>
+    <td><strong>今日最準的一項。</strong>開盤距中值僅 +3 元、收盤字面完全一致。個股期夜盤查不到而改用「大盤夜盤 β 70% ＋ ADR 溢價回歸 30%」的降級公式仍命中，該公式可留用升格。觸發價「站上 2,295 轉強」盤中有觸及（高 2,335）但未守住。</td>
+  </tr>
+  <tr>
+    <td><strong>外資</strong></td>
+    <td>現貨轉買、期貨反加空<br><small class="muted">（11/30 基礎上的敘述）</small></td>
+    <td class="muted">查不到</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>12/01 三大法人與期貨未平倉 14:30 時尚未公布，本項無法對帳。</td>
+  </tr>
+  <tr>
+    <td><strong>族群判斷</strong></td>
+    <td>依修正⑨不預測撐盤族群<br><small class="muted">僅警示漲停族群換手</small></td>
+    <td class="num">上市漲停 50<br>上櫃漲停 71</td>
+    <td><span class="tag t-miss">落差</span></td>
+    <td>PCB／載板／玻纖布／光通訊／被動元件／DRAM 全面再漲停，櫃買 +4.74% 遠強於上市 +1.02%。類股：電子組件 +3.58%、電機 +3.56%、光電 +3.47%；領跌僅電腦週邊 −1.12%、金融 −0.19%。</td>
+  </tr>
+  <tr>
+    <td><strong>核心警語</strong></td>
+    <td>「昨日 84 檔漲停隔日換手壓力」<br>「漲停族群換手則組合跑輸」</td>
+    <td class="num up">7 檔持股 +3.35%<br>跑贏 2.33pp</td>
+    <td><span class="tag t-miss">落差</span></td>
+    <td>警語落空。四檔鎖漲停持股三漲一弱（3037 再漲停 +10.00%、3661 +7.09%、2383 +4.67%，僅 2368 疲軟），組合反而跑贏大盤。</td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p><small class="muted">判定基準：命中＝實際值落在晨報給定區間或方向一致；部分＝方向對但幅度或情境機率明顯偏離；落差＝方向或區間錯誤。</small></p>
+</div>
+
+<!-- 3. 今日完整劇本 -->
+<h2><span class="n">03</span>今日完整劇本：開平 → 急拉破 42K → 尾盤收斂</h2>
+<div class="card">
+<ul class="timeline">
+  <li><div class="t">09:00</div><div><strong>開 41,118.57</strong>（對前收 −0.98 點，幾乎開平，開盤即全日最低）。台積電開低 10 元至 2,270。鴻海、廣達、長榮開盤偏弱。<span class="muted">— 與晨報開盤估一致。</span></div></li>
+  <li><div class="t">09:03</div><div>指數翻紅，報 41,227.58（+108.04）。台積電 2,275（−0.22%）。</div></li>
+  <li><div class="t">09:33—09:40</div><div><strong>PCB／載板率先噴出。</strong>指數 41,618.43（+498.88、+1.21%）。欣興以 769 開出，不到 20 分鐘攻抵漲停 781 並鎖住；同時漲停者：富喬、華通、敬鵬、燿華、律勝、定穎投控、德宏、競國、南電、金居，共 11 檔。</div></li>
+  <li><div class="t">10:30</div><div>指數 41,983.86（<strong>+864.31</strong>），成交值已 5,251 億。台積電由低點翻紅，最多 +40 至 2,320。聯發科最多 +155 至 4,150、台達電最多 +25 至 1,190。</div></li>
+  <li><div class="t">11:01</div><div><strong>世芯-KY 鎖漲停 4,345 元</strong>（+395），成交 3,639 張，股價一舉超越聯發科。</div></li>
+  <li><div class="t">11:26</div><div>《彭博》報導見刊：<strong>AWS 計畫將自研 AI 晶片 Trainium 對外銷售</strong>，初期以整套即用型系統出售，首批 2027 年底出貨。12 檔概念股包含世芯-KY、台積電、緯穎、鴻海、廣達、緯創、金像電、台達電、奇鋐、貿聯-KY、川湖、智邦。</div></li>
+  <li><div class="t">盤中高</div><div><strong>42,291.20（+1,171.65、+2.85%）</strong>，突破 42,000 整數關。台積電最高 2,335（+55、+2.41%）。</div></li>
+  <li><div class="t">近午盤起</div><div>賣壓逐漸浮現，漲幅開始收斂。經濟日報記者述為「獲利及解套賣壓逐漸出籠」。</div></li>
+  <li><div class="t">13:30 收盤</div><div><strong>收 41,540.04（+420.49、+1.02%）</strong>，自高點回吐 751.16 點（−1.78%）。台積電尾盤壓回收平盤 2,280，成交 37,637 張。成交值 10,106.6 億（上市），上櫃 1,882.83 億，兩市合計 11,989.43 億。連四紅。</div></li>
+</ul>
+
+<h3>漲跌歸因（條列）</h3>
+<ul>
+  <li><strong>新增消息面（主要推力，晨報不可能預見）</strong>：AWS 擬外售 Trainium 的報導直接點燃 ASIC／AI 供應鏈。但時序上值得保留 — 世芯 11:01 已鎖漲停、大盤 10:30 已 +864 點，報導 11:26 才見刊，<strong>消息可能是加速器而非唯一起因</strong>。</li>
+  <li><strong>資金輪動到中小型股</strong>：櫃買 +4.74% vs 上市 +1.02%，上櫃漲停 71 家多於上市 50 家。第一金投顧盤中稿點名「12 月耶誕行情，法人年底作帳及外資回補為兩大資金動能」。</li>
+  <li><strong>族群延續而非換手</strong>：11/30 的 84 檔漲停沒有如預期在隔日換手，PCB／玻纖布／載板／光通訊再度全面漲停，題材熱度未退且擴散。</li>
+  <li><strong>尾盤收斂的歸因（事後解讀）</strong>：安聯投信蕭惠中稱「近期全球科技股震盪明顯升高，市場重新檢視 AI 投資效益、高估值與企業基本面」；容逸燊稱「今日開始逼近 4 萬 2 壓力，權值股開始出現上檔壓力」「尾盤漲幅明顯收斂，反映上檔仍存在賣壓」。凱基投顧則偏多，稱「5 日線與 10 日線交叉向上轉強，底部格局確認成形」，並指若站穩 41,000 可挑戰 42,300～42,500 壓力區。</li>
+  <li><strong>權值股分化</strong>：聯發科單檔貢獻 78 點、欣興＋南亞科＋創意＋台光電＋南亞合計約 100 點；台積電 0 點、鴻海 226.5（−0.44%）拖累。這是「指數漲 1% 但漲停 121 家」的結構原因。</li>
+  <li><strong>不確定項</strong>：今日三大法人、外資期貨未平倉、融資增減皆未取得，籌碼面是否同步轉多<strong>無法判定</strong>。油價、美股期貨、國際情勢在今日盤中未見被媒體引用為驅動因素。</li>
+</ul>
+<p><small class="muted">以上「為何漲／為何收斂」均為媒體與分析師事後解讀（安聯投信蕭惠中、第一金投顧、凱基投顧、容逸燊、陳學進），非唯一定論。</small></p>
+</div>
+
+<!-- 4. 持股對帳 -->
+<h2><span class="n">04</span>我的持股：晨報估 vs 今日實際</h2>
+<div class="card">
+<div class="tscroll">
+<table>
+  <thead><tr>
+    <th>標的</th><th>晨報開盤估／收盤方向</th><th class="num">實際開盤</th><th class="num">實際收盤</th><th class="num">漲跌%</th><th>判定</th><th>一句話說明</th>
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td><strong>2308 台達電</strong><br><small class="muted">20.82%</small></td>
+    <td>1,150～1,180<br><strong>強</strong></td>
+    <td class="num muted">—</td>
+    <td class="num flat">1,165</td>
+    <td class="num flat">0.00%</td>
+    <td><span class="tag t-miss">落差</span></td>
+    <td>今日唯一被給「強」的一檔，卻是漲幅最小的一檔。美股同族群五檔全同向（VRT +5.05%、WOLF +5.64%、ON +3.09%）＋東莞擴產利多＋無換手包袱三條件齊備，只推到盤中 1,190（+2.15%），尾盤全吐。</td>
+  </tr>
+  <tr>
+    <td><strong>3661 世芯-KY</strong><br><small class="muted">15.58%</small></td>
+    <td>3,720～4,010<br><strong>不給方向</strong><small class="muted">（鎖漲停次日）</small></td>
+    <td class="num muted">—</td>
+    <td class="num up">4,230</td>
+    <td class="num up">+7.09%</td>
+    <td><span class="tag t-miss">落差<small>（低估）</small></span></td>
+    <td>AWS Trainium 外售的直接受惠標的，11:01 鎖漲停 4,345（高於晨報盤中上緣 4,100）。自漲停回落 115 元，未達當日漲幅 395 元之半（197.5），依晨報自訂規則判為<strong>非出貨</strong> — 規則運作正確，但「鎖漲停次日不給方向」讓當日第二強的持股沒被標示。</td>
+  </tr>
+  <tr>
+    <td><strong>3231 緯創</strong><br><small class="muted">10.08%</small></td>
+    <td>164.5～169<br><strong>不給方向</strong></td>
+    <td class="num muted">—</td>
+    <td class="num muted">查不到</td>
+    <td class="num muted">—</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>鉅亨個股頁盤中快照顯示 166.00（−0.60%，高 170.50 低 165.00），但時間戳為「12/01 05:19」非台股時段，判定為盤中價不可當收盤採用。列入 AWS 12 檔概念股。</td>
+  </tr>
+  <tr>
+    <td><strong>2449 京元電子</strong><br><small class="muted">9.48%</small></td>
+    <td>188～197<br><strong>不給方向</strong></td>
+    <td class="num muted">—</td>
+    <td class="num muted">查不到</td>
+    <td class="num muted">—</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>同族群日月光投控收 571（+1.42%），封測今日偏溫和，與晨報「封測壓力實在」方向不衝突，但無個股數字可評分。</td>
+  </tr>
+  <tr>
+    <td><strong>2368 金像電</strong><br><small class="muted">9.47%</small></td>
+    <td>960～1,035<br><strong>不給方向</strong><small class="muted">（鎖漲停次日）</small></td>
+    <td class="num muted">—</td>
+    <td class="num muted">查不到<br><small class="down">（方向偏弱）</small></td>
+    <td class="num muted">—</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>經濟日報將其列入「成交金額大且疲軟」名單（與奇鋐、啟碁、緯穎、鴻海同列），且不在今日 PCB 漲停 11 檔之內。<strong>四檔鎖漲停持股中唯一走弱者</strong> — 修正① 在這一檔上是對的。</td>
+  </tr>
+  <tr>
+    <td><strong>2376 技嘉</strong><br><small class="muted">8.79%</small></td>
+    <td>266.5～274<br><strong>不給方向</strong></td>
+    <td class="num muted">—</td>
+    <td class="num muted">查不到</td>
+    <td class="num muted">—</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>所屬電腦週邊類股今日 −1.12%，是唯一明顯領跌類股，推測偏弱但無個股數字，不填估算值。</td>
+  </tr>
+  <tr>
+    <td><strong>2454 聯發科</strong><br><small class="muted">7.42%</small></td>
+    <td>3,850～4,010<br><strong>不給方向</strong><small class="muted">（族群內部反向）</small></td>
+    <td class="num muted">—</td>
+    <td class="num up">4,160</td>
+    <td class="num up">+4.13%</td>
+    <td><span class="tag t-part">保守</span></td>
+    <td>收盤高於晨報開盤上緣 4,010 與「站上 4,025 轉強」觸發價 135 元，單檔貢獻大盤 78 點。QCOM 與 AVGO 方向相反就不給方向，在 IC 設計買盤整體回流時過度保守。</td>
+  </tr>
+  <tr>
+    <td><strong>2330 台積電</strong><br><small class="muted">6.35%</small></td>
+    <td>2,250～2,290<br><strong>平</strong></td>
+    <td class="num">2,270</td>
+    <td class="num flat">2,280</td>
+    <td class="num flat">0.00%</td>
+    <td><span class="tag t-hit">命中</span></td>
+    <td>開盤與收盤方向雙命中，今日最準的一檔。盤中觸及「站上 2,295 轉強」觸發價（最高 2,335）但未守住，收盤仍回到多空分界 2,280。</td>
+  </tr>
+  <tr>
+    <td><strong>2327 國巨</strong><br><small class="muted">3.64%</small></td>
+    <td>358～380<br><strong>不給方向</strong><small class="muted">（TEL 與 VSH/APH 反向）</small></td>
+    <td class="num muted">—</td>
+    <td class="num up">387</td>
+    <td class="num up">+3.75%</td>
+    <td><span class="tag t-part">保守</span></td>
+    <td>收盤高於晨報開盤上緣 380 與「站上 376 轉強」觸發價。被動元件今日全面強攻（華新科、禾伸堂、信昌電、金山電漲停），族群有 MLCC 合約價題材時，「族群內部反向就不給方向」失效。</td>
+  </tr>
+  <tr>
+    <td><strong>3037 欣興</strong><br><small class="muted">3.30%</small></td>
+    <td>668～720<br><strong>不給方向</strong><small class="muted">（鎖漲停次日）</small></td>
+    <td class="num">769</td>
+    <td class="num up">781</td>
+    <td class="num up">+10.00%</td>
+    <td><span class="tag t-miss">落差<small>（低估）</small></span></td>
+    <td><strong>今日最大低估。</strong>開 769 已高於晨報開盤上緣 720 達 49 元，開盤後不到 20 分鐘攻抵漲停並鎖到收盤，連二根漲停、成交 112.35 億。晨報的「回吐下緣 668」完全沒有被測試。</td>
+  </tr>
+  <tr>
+    <td><strong>2383 台光電</strong><br><small class="muted">2.76%</small></td>
+    <td>3,730～4,020<br><strong>不給方向</strong><small class="muted">（鎖漲停次日）</small></td>
+    <td class="num muted">—</td>
+    <td class="num up">4,150</td>
+    <td class="num up">+4.67%</td>
+    <td><span class="tag t-part">保守</span></td>
+    <td>收盤高於晨報開盤上緣 4,020 與同值轉強觸發價 130 元。盤中曾亮漲停後打開。玻纖布題材（台玻、富喬、德宏漲停）非但未退燒且擴散。</td>
+  </tr>
+  <tr>
+    <td><strong>6412 群電</strong><br><small class="muted">2.34%</small></td>
+    <td>49.8～51.0<br><strong>平</strong></td>
+    <td class="num muted">—</td>
+    <td class="num muted">查不到</td>
+    <td class="num muted">—</td>
+    <td><span class="tag t-na">無法評分</span></td>
+    <td>低量股（11/30 僅 1,087 張），媒體不報導，無任何今日數字來源。</td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>組合層級檢討</h3>
+<ul>
+  <li><strong>今日表現：</strong>已確認收盤的 7 檔（2308、2327、2330、2383、2454、3037、3661）合計市值由 1,289,680 元增至 <span class="num">1,332,895</span> 元，當日 <span class="num up">+3.35%</span>，跑贏大盤 +1.02% 達 <strong>2.33pp</strong>（python 驗算）。另 5 檔無今日價，全組合當日報酬無法計算。</li>
+  <li><strong>系統性偏誤 ①　方向標示與實際強弱呈反向關係。</strong>12 檔中 <strong>9 檔</strong>被標「不給方向」，其中取得收盤的 5 檔<strong>全部上漲、無一下跌</strong>（3037 +10.00%、3661 +7.09%、2383 +4.67%、2454 +4.13%、2327 +3.75%）；而唯一被給「強」的 2308 收平盤。訊號篩選規則把正確訊號全部過濾掉了。</li>
+  <li><strong>系統性偏誤 ②　這是連續第二個交易日出現同一現象。</strong>11/30 被修正⑥「強＋弱 ≤2」上限壓成「平」的 3661（+9.87% 漲停）、2454（+8.56%）、2327（+8.43%）、2308（+3.56%）同樣全部大漲。兩日合計，上限與過濾規則在多頭延續期連續失效。</li>
+  <li><strong>系統性偏誤 ③　「鎖漲停次日換手」規則（修正①）今日 1 勝 3 敗。</strong>3037 再鎖漲停、3661 +7.09%、2383 +4.67% 全部續強，僅 2368 疲軟。晨報據此預期「組合會跑輸」，實際跑贏 2.33pp。</li>
+  <li><strong>結構盲點仍在：</strong>組合 100% 電子、四檔鎖漲停持股佔 31.11%。今日高 beta 向上有利（連續第二日跑贏），但這同時意味著回檔日的下行放大尚未被測試。</li>
+</ul>
+</div>
+
+<!-- 5. 檢討 -->
+<h2><span class="n">05</span>檢討：估對的 / 估錯的</h2>
+<div class="two">
+  <div class="card">
+    <h3 class="up">估對的（可留用的判斷）</h3>
+    <ul>
+      <li><strong>技術面 — 夜盤定開盤。</strong>夜盤隱含現貨 41,000 vs 實際開 41,118.57，距中值僅 118.57 點。連續兩日此方法對開盤都準，應保留。</li>
+      <li><strong>個股 — 台積電降級公式。</strong>個股期夜盤查不到時改用「大盤夜盤 β 70% ＋ ADR 溢價回歸 30%」得 2,267，實際開 2,270、收 2,280 平盤，開收雙中。此降級路徑應升格為正式備援。</li>
+      <li><strong>技術面 — 收盤區間下緣。</strong>40,200 下緣全日未被接近（全日最低即開盤 41,118.57），下緣設定合理。</li>
+      <li><strong>籌碼面 — ADR 不重複計算規則。</strong>晨報判定「台北 11/30 已先漲 4.59%、ADR +3.40% 未跟上，溢價由 6.55% 收斂到 5.35%，ADR 不重複計入」，今日台積電平盤收，驗證該規則有效。</li>
+      <li><strong>個股 — 出貨判定規則。</strong>3661 觸及盤中上緣後回落 115 元、未達當日漲幅之半 197.5，判為非出貨；實際收 +7.09%，規則運作正確。</li>
+      <li><strong>持股 — 2368 的換手判斷。</strong>四檔鎖漲停持股中，唯一走弱的正是晨報特別引用「11/27 前例鎖漲停次日 −6.63%」的 2368。</li>
+      <li><strong>資料紀律。</strong>查不到的 5 檔一律標「查不到」、未用族群平均冒充，Notion 收盤日維持舊值讓明日晨報看得出過期。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="down">估錯的（要修正的地方）</h3>
+    <ul>
+      <li><strong>技術面 — 盤中高上緣嚴重低估。</strong>實際高 42,291.20 超出晨報最高壓力 41,489 達 802 點。根因是用「夜盤收黑」去壓低日盤上緣，但夜盤方向已連續兩日與日盤相反。</li>
+      <li><strong>籌碼面 — 空方理由全部未兌現。</strong>「3 日急漲 2,924 點後回吐」「MSCI 生效日隔天被動賣壓」「外資期貨空單不減反增」三項被用來論證不給更高，盤中一項都沒發生。</li>
+      <li><strong>族群 — 漲停族群換手警語落空。</strong>預期 84 檔漲停隔日換手，實際上市漲停 50 家＋上櫃 71 家，PCB／載板／玻纖布／光通訊／被動元件／DRAM 全面延續且擴散。</li>
+      <li><strong>族群 — 完全沒有櫃買與中小型股觀測位。</strong>櫃買 +4.74% 是上市的 4.6 倍，上櫃漲停 71 家 &gt; 上市 50 家，晨報整份無一行提及櫃買或年底作帳資金。</li>
+      <li><strong>持股個股 — 訊號過濾過當。</strong>9/12 不給方向，取得收盤的 5 檔全漲；唯一的「強」（2308）收平盤。強弱上限（修正⑥）與鎖漲停次日規則（修正①）在多頭延續期連續兩日把正確訊號濾掉。</li>
+      <li><strong>持股個股 — 「強」的語意混淆開盤與收盤。</strong>2308 盤中確實 +2.15%，若「強」指開盤方向則命中，指收盤則落差。晨報未區分，導致無法判定對錯。</li>
+      <li><strong>資料品質 — 三條路徑同日失效。</strong>證交所 MI_INDEX 瀏覽器路徑被權限阻擋、玉山證券 djhtm 全站維護中、鉅亨個股頁時間戳錯亂（顯示 05:19／05:24 等非台股時段，極易被誤讀為收盤）。12 檔只湊到 7 檔。</li>
+      <li><strong>資料品質 — 法人數字取得時點錯誤。</strong>14:30 執行時三大法人尚未公布，連續第二天此欄無法對帳。</li>
+      <li><strong>資料品質 — 漲跌家數兩來源不一致。</strong>經濟日報 772:333 vs 三立 868:403，未調和，兩者並列。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 6. 帶進下一份晨報 -->
+<h2><span class="n">06</span>帶進下一份晨報的修正（已寫入 Notion）</h2>
+<div class="card">
+<p><small class="muted">以下七條已逐字寫入 Notion「每日預估追蹤」12/01 列的「帶進下份晨報的修正」欄位，明天晨報會讀取。每條都附可檢查的動作。</small></p>
+<ul>
+  <li><strong>A・夜盤只用來定開盤，不得壓低盤中高與收盤上緣。</strong>連續兩日夜盤與日盤反向（11/30 −0.50%→+4.61%；12/01 −0.29%→盤中 +2.85%），但夜盤定開盤兩日都準。<span class="muted">可檢查：盤中高上緣 ≥ 前收×1.025，且夜盤收黑時須在估計旁註明「夜盤收黑未用於壓低上緣（修正 A）」。</span></li>
+  <li><strong>B・鎖漲停次日不再一律「不給方向」，改條件判斷。</strong>今日 4 檔鎖漲停持股 1 勝 3 敗。新規則：若該族群前一日為當日主流（漲停 ≥3 檔）且無個股利空 → 給「弱多」；族群無新增題材或個股有利空 → 才不給方向。<span class="muted">可檢查：明日晨報須逐檔寫出走哪一條分支與依據，不得只寫「不給方向（修正①）」。</span></li>
+  <li><strong>C・「強」只用於開盤方向，收盤方向另行標示。</strong>2308 三條件齊備仍只推到盤中 +2.15%、收盤吐光。<span class="muted">可檢查：每檔「強」訊號須拆成「開盤／收盤」兩欄。</span></li>
+  <li><strong>D・多頭連續日放寬訊號過濾上限。</strong>當大盤連三日收紅或前一日上市漲停 ≥30 家時，修正⑥「強＋弱 ≤2」放寬為 ≤5，且「不給方向」檔數上限為 12 檔之半（≤6）。12/01 上市漲停 50 家、連四紅，<strong>明日直接適用</strong>。<span class="muted">可檢查：明日不給方向檔數 ≤6，且須寫出觸發條件與數值。</span></li>
+  <li><strong>E・把櫃買與年底作帳列入定調。</strong>櫃買 +4.74%（317.46）遠強於上市，上櫃漲停 71 家 &gt; 上市 50 家。<span class="muted">可檢查：明日晨報「定調」段須新增「櫃買觀測」一行，含前一日櫃買漲跌幅與上櫃漲停家數。</span></li>
+  <li><strong>F・台積電降級公式升格；持股基準價須逐檔驗期。</strong>β 70%＋ADR 30% 公式已連續驗證，不必每日重試期交所表單超過一次。<span class="muted">可檢查：明日晨報須先 SELECT 每檔收盤日，對 ≠ 前一交易日者標「基準價過期」並重查 — 目前過期：2368、2376、2449、3231、6412（收盤日仍為 2026-11-30）。</span></li>
+  <li><strong>G・三大法人改在 15:30 後查。</strong>連續第二天 14:30 執行時法人數字未公布。<span class="muted">可檢查：明日晨報引用 12/01 外資數字時須標明是事後補查並註明來源與查詢時間。</span></li>
+</ul>
+</div>
+
+<hr>
+
+<!-- 7. 資料時點、來源、免責 -->
+<h2><span class="n">07</span>資料時點、來源與免責</h2>
+<div class="card foot">
+  <p><strong>資料時點：</strong>台股 2026-12-01 13:30 收盤；本報告撰寫於台北時間 2026-12-01 15:0x。所有盤中數字均標示該數字的時點。</p>
+  <p><strong>預估值來源：</strong>Notion「台股／每日預估追蹤（晨報估計 vs 盤後實際）」2026-12-01 列，晨報 07:5x 寫入，逐字引用，<u>非事後重建</u>。</p>
+  <p><strong>實際數字來源（交叉驗證 ≥2 來源）：</strong></p>
+  <ul>
+    <li>加權指數開高低收與成交值 — 經濟日報 12/01 14:07「台股收盤/漲420點收41,540點」（開 41,118.57、高 42,291.2、低 41,118.57、收 41,540.04、量 10,107 億、上市漲跌 772:333、漲停 50 家無跌停）；中央社／經濟日報 12/01 13:55（收 41,540.04、+420.49、+1.02%、連四紅、盤中最多 +1,171.65 點）；三立 inews 12/01 13:46（量 10,106.6 億、櫃買 317.46 +4.74%、上櫃量 1,882.83 億、上市漲跌 868:403、漲停上市 50／上櫃 71）。<span class="muted">⚠ 漲跌家數兩來源不一致（772:333 vs 868:403），未調和，兩者並列。</span></li>
+    <li>台積電 — NOWnews 12/01 13:50（開 2,270、高 2,335、低 2,270、收 2,280、量 37,637 張）；中時 12/01 13:36（高 2,335、收 2,280 平盤）。</li>
+    <li>個股收盤 — 三立 inews 12/01 13:46（2308、2327、2330、2383、2454、3661）；經濟日報 12/01 14:22（3037 收盤漲停）＋經濟日報 12/01 14:07（3037 勁揚 10%）。</li>
+    <li>盤中事件 — 鉅亨 12/01 11:01 速報（3661 漲停 4,345、成交 3,639 張）；Newtalk 12/01 11:26（AWS Trainium 外售報導，轉述《彭博》）；ftnn 12/01 09:50（3037 開 769、不到 20 分鐘攻漲停 781、PCB 漲停 11 檔名單）；經濟日報 12/01 10:54（盤中 10:30 報 41,983.86、+864.31、量 5,251 億）。</li>
+  </ul>
+  <p><strong>⚠ 未取得項目：</strong>① 12/01 三大法人買賣超（外資／投信／自營）— 14:30 時各媒體與證交所皆未刊出；② 12/01 外資期貨未平倉淨部位、融資增減；③ 持股 5 檔今日收盤價（2368 金像電、2376 技嘉、2449 京元電子、3231 緯創、6412 群電）。以上一律標「查不到」，未以估算值或族群平均填補。</p>
+  <p><strong>⚠ 資料路徑受阻：</strong>證交所 MI_INDEX 瀏覽器路徑本次被權限阻擋（晨報當時可用）；玉山證券盤後速覽 djhtm 全站顯示「系統維護中」；鉅亨個股頁時間戳錯亂（顯示 12/01 05:19／05:24 等非台股時段）。</p>
+  <p><strong>歸因性質：</strong>本報告中所有「為何漲／為何尾盤收斂」的說明，均為媒體與分析師（安聯投信蕭惠中、第一金投顧、凱基投顧、容逸燊、陳學進）之<u>事後解讀</u>，非唯一定論。AWS 消息與盤中漲停的時序顯示盤勢在報導見刊前已啟動，消息面可能僅為加速器。</p>
+  <p><strong>免責聲明：</strong>本報告由 AI 自動整理公開資訊而成，數字可能有誤，正確數據以主管機關（臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所）公布者為準。內容僅供研究參考，<strong>不構成任何投資建議或買賣要約</strong>。投資有風險，請自行判斷並承擔結果。</p>
+</div>
+
+</div>
+</body>
+</html>
