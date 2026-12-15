@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股盤後回顧 2026/12/15</title>
+<style>
+:root{
+  --bg:#f4f4f1; --card:#fcfcfb; --text:#0b0b0b; --muted:#52514e;
+  --border:#e2e1dc; --up:#d03b3b; --down:#0ca30c;
+  --hit:#d03b3b; --part:#b8860b; --miss:#0ca30c;
+  --chipbg:rgba(0,0,0,.045);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131312; --card:#1a1a19; --text:#ffffff; --muted:#c3c2b7;
+    --border:#33332f; --up:#e66767; --down:#3cbf3c;
+    --hit:#e66767; --part:#d4a53a; --miss:#3cbf3c;
+    --chipbg:rgba(255,255,255,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131312; --card:#1a1a19; --text:#ffffff; --muted:#c3c2b7;
+  --border:#33332f; --up:#e66767; --down:#3cbf3c;
+  --hit:#e66767; --part:#d4a53a; --miss:#3cbf3c;
+  --chipbg:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size:15px; line-height:1.7; padding:28px 16px 64px;
+}
+.wrap{max-width:1000px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+header{margin-bottom:22px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13.5px;margin:0}
+h2{font-size:18px;margin:34px 0 12px;letter-spacing:-.01em}
+h3{font-size:15px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.verdict{border-left:4px solid var(--part)}
+.verdict p{margin:0 0 10px}
+.verdict p:last-child{margin-bottom:0}
+.lede{font-size:16.5px;font-weight:600;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat{flex:1 1 150px;background:var(--chipbg);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.03em;display:block}
+.stat .v{font-size:19px;font-weight:650;display:block;line-height:1.35}
+.stat .d{font-size:12.5px;color:var(--muted)}
+.up{color:var(--up)} .down{color:var(--down)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.03em;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.tag{display:inline-block;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.t-hit{color:var(--hit)} .t-part{color:var(--part)} .t-miss{color:var(--miss)} .t-na{color:var(--muted)}
+ul{margin:8px 0 0;padding-left:1.15em}
+li{margin:6px 0}
+.cols{display:flex;gap:14px;flex-wrap:wrap}
+.cols>div{flex:1 1 300px}
+.right{border-left:4px solid var(--up)}
+.wrong{border-left:4px solid var(--down)}
+.fix{border-left:4px solid var(--part)}
+.fix li{margin:10px 0}
+.fix b{display:block}
+.note{font-size:12.5px;color:var(--muted)}
+.chip{display:inline-block;background:var(--chipbg);border-radius:8px;padding:1px 7px;font-size:12px;margin-right:5px}
+footer{margin-top:30px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+footer p{margin:6px 0}
+@media (max-width:640px){
+  body{padding:20px 16px 48px;font-size:14.5px}
+  h1{font-size:21px}
+  .card{padding:15px 15px;border-radius:12px}
+  .stat{flex:1 1 calc(50% - 5px)}
+  table{font-size:12.5px}
+  th,td{padding:8px 7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>台股盤後回顧　2026/12/15（二）</h1>
+  <p class="sub">今日實際收盤 vs 今早晨報預估・對帳與落差歸因　｜　撰寫時間 14:5x（台北）</p>
+</header>
+
+<h2 style="margin-top:0">總評</h2>
+<section class="card verdict">
+  <p class="lede">晨報<strong>方向對、幅度嚴重低估</strong>：大盤收 <span class="num">36,102.06</span>（<span class="down num">−926.11、−2.50%</span>），直接落進晨報只給 <strong>35% 機率</strong>的「開低走低」情境三，45% 的主情境完全落空。台積電則是今天估得最準的一項。</p>
+  <p class="note">關鍵在於：晨報的劇本沒寫錯——情境三的四個觸發條件今天幾乎全部成立——錯的是機率權重。詳見下方「落差主因」。</p>
+  <div class="stats">
+    <div class="stat"><span class="k">加權指數</span><span class="v num down">36,102.06</span><span class="d num down">−926.11　−2.50%</span></div>
+    <div class="stat"><span class="k">台積電 2330</span><span class="v num down">2,000</span><span class="d num down">−50　−2.44%</span></div>
+    <div class="stat"><span class="k">成交量（證交所總計）</span><span class="v num">6,019.83 億</span><span class="d">前日 6,390.77 億・量縮</span></div>
+    <div class="stat"><span class="k">外資買賣超</span><span class="v" style="font-size:16px">尚未公布</span><span class="d">14:35 撰稿時未到公布時間</span></div>
+    <div class="stat"><span class="k">我的持股（單日）</span><span class="v num down">−2.08%</span><span class="d num up">相對大盤 +0.42pp</span></div>
+  </div>
+</section>
+
+<h2>一、晨報估計 vs 今日實際・逐項對照</h2>
+<div class="card">
+<div class="scroll">
+<table>
+<thead><tr><th>項目</th><th>今早晨報預估（Notion 原文）</th><th>今日實際</th><th>評分</th></tr></thead>
+<tbody>
+<tr>
+  <td>定調</td>
+  <td>震盪偏空</td>
+  <td>收黑 <span class="num down">−2.50%</span>，開盤後單邊走低，非「震盪」</td>
+  <td><span class="tag t-part">部分</span></td>
+</tr>
+<tr>
+  <td>加權開盤</td>
+  <td class="num">36,500～36,800（中值 36,650）</td>
+  <td class="num">36,560.97（<span class="down">−467.20、−1.26%</span>），落在估區間下半部</td>
+  <td><span class="tag t-hit">命中</span></td>
+</tr>
+<tr>
+  <td>盤中高</td>
+  <td class="num">36,900（視 36,908 為第一壓力）</td>
+  <td class="num">36,694.53（<span class="down">−0.90%</span>），比估的低 205 點；且高點出現在開盤後隨即</td>
+  <td><span class="tag t-part">部分</span></td>
+</tr>
+<tr>
+  <td>收盤</td>
+  <td>主情境一（45%）<span class="num">36,500～36,900</span><br><span class="note">情境三（35%）36,000～36,500；總區間 36,000～37,150</span></td>
+  <td class="num">36,102.06（<span class="down">−926.11、−2.50%</span>）<br><span class="note">落在情境三，距主情境下緣還低 398 點</span></td>
+  <td><span class="tag t-part">部分</span></td>
+</tr>
+<tr>
+  <td>台積電</td>
+  <td class="num">開盤 2,000～2,035；收盤不給方向<br><span class="note">支撐 2,000、1,950</span></td>
+  <td class="num">開 2,000（正中下緣）、高 2,015、低 1,995、收 2,000（<span class="down">−50、−2.44%</span>）<br><span class="note">盤中短暫跌破 2,000，尾盤收回整數關</span></td>
+  <td><span class="tag t-hit">命中</span></td>
+</tr>
+<tr>
+  <td>外資</td>
+  <td>12/14 轉買 249.07 億、期貨回補 5,615 口大台當量；提醒結算前淨空仍 9.06 萬口</td>
+  <td>12/15 三大法人、融資、外資期貨未平倉<strong>皆尚未公布</strong>（證交所／期交所未到公布時間）</td>
+  <td><span class="tag t-na">無法評分</span></td>
+</tr>
+<tr>
+  <td>族群判斷</td>
+  <td>「PCB 13.29% 是今日最明確弱項」</td>
+  <td>PCB／載板為全場重災區：欣興 <span class="down num">−6.78%</span>、景碩 <span class="down num">−6.94%</span>、南亞 <span class="down num">−7.44%</span></td>
+  <td><span class="tag t-hit">命中</span></td>
+</tr>
+<tr>
+  <td>核心警語</td>
+  <td>廣度連兩日下跌&gt;上漲；明日結算、外資淨空 9.06 萬口</td>
+  <td>廣度 <span class="num">199 漲 : 797 跌</span>，連三日惡化；結算前一日空方壓低成立</td>
+  <td><span class="tag t-hit">命中</span></td>
+</tr>
+<tr>
+  <td>組合相對大盤</td>
+  <td>PCB 續弱或 AI 伺服器組跌逾 1.5% 任一成立 → <strong>跑輸 0.3～0.8pp</strong></td>
+  <td>兩條件都成立，但組合 <span class="num down">−2.08%</span> vs 大盤 <span class="num down">−2.50%</span> → <strong class="up">跑贏 0.42pp</strong>，方向相反</td>
+  <td><span class="tag t-miss">落差</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2>二、今日完整劇本</h2>
+<div class="card">
+  <h3>路徑：開低 → 反彈即止 → 單邊走低 → 失守 36,000 → 尾盤收斂</h3>
+  <ul>
+    <li><b>09:00 開盤</b>　<span class="num">36,560.97</span>，大跌 <span class="num down">467.20</span> 點開出，落在晨報估區間（36,500～36,800）的下半部。開盤的傳導係數為 0.98（開盤跌幅 ÷ 夜盤 TX 跌幅 −1.28%），已逼近 1.0，而晨報取的是 0.7～0.9。</li>
+    <li><b>開盤後</b>　全日最高 <span class="num">36,694.53</span> 隨即出現（<span class="down num">−0.90%</span>），始終未觸及晨報設定的 36,900，更未靠近 12/14 低點 36,908 的第一壓力。此後再無像樣反彈。</li>
+    <li><b>上午盤</b>　一路走低，盤中一度重挫逾 1,000 點、下探 36,001.77；11:11 報 <span class="num">36,280.20</span>（跌 747.97）。</li>
+    <li><b>午盤</b>　低檔震盪，全日最低 <span class="num">35,980.87</span>（<span class="down num">−2.83%</span>），正式失守 36,000 整數關，跌幅一度達 1,047.30 點。</li>
+    <li><b>13:30 收盤</b>　小幅收斂，收 <span class="num">36,102.06</span>（<span class="down num">−926.11、−2.50%</span>），力守 36,000。全日振幅 <span class="num">713.66</span> 點。</li>
+  </ul>
+
+  <h3>漲跌歸因</h3>
+  <ul>
+    <li><b>外部主因（已知、但傳導被低估）</b>　前夜費半重挫 3.07% 收 8,886.08 且收在當日最低；道瓊、標普、那斯達克同步收黑。晨報已完整掌握這組數據，低估的是它對台股現貨的傳導倍率。</li>
+    <li><b>AI 投資回報與融資疑慮延燒</b>　為媒體與分析師列出的首要利空，與昨日同一條線索（Nscale、輝達目標價連遭下修）。</li>
+    <li><b>網攻風險波及金融股</b>　美國銀行股弱勢延伸至台灣，金融保險類指數 <span class="down num">−2.80%</span>，是少見與電子同步重挫的一天。</li>
+    <li><b>結算前空方壓低</b>　12/16（三）台指期 12 月結算，外資淨空 9.06 萬口未解，晨報已列為情境三觸發條件，當日成立。</li>
+    <li><b>量縮無承接</b>　成交 <span class="num">6,019.83</span> 億（前日 6,390.77 億）。跌破夜盤低點 36,593 後沒有出現承接量——這正是晨報對情境三的描述。</li>
+    <li><b>廣度極差</b>　上市股票 199 檔上漲（12 檔漲停）vs 797 檔下跌（3 檔跌停）、持平 76，下跌家數大於上漲連續第三日，較 12/14 的 354:656 再惡化。</li>
+    <li><b>類股</b>　塑膠類 <span class="down num">−5.94%</span>（南亞 −7.44% 續跌）、塑膠化工 <span class="down num">−4.09%</span>、電子零組件 <span class="down num">−3.12%</span>、電腦及週邊 <span class="down num">−2.96%</span>、金融保險 <span class="down num">−2.80%</span>、半導體 <span class="down num">−2.55%</span>、電子工業 <span class="down num">−2.50%</span>；最抗跌為通信網路 <span class="down num">−0.35%</span>、光電 <span class="down num">−1.34%</span>。</li>
+    <li><b>資金避風港</b>　資安與軍工／無人機族群多檔漲停（資通 <span class="up num">+9.93%</span> 漲停、中華資安 <span class="up num">+1.42%</span>），被解讀為恐慌下的資金去處。<span class="note">以上歸因為媒體與分析師的事後解讀，非唯一定論。</span></li>
+  </ul>
+</div>
+
+<h2>三、我的持股：晨報估 vs 今日實際</h2>
+<div class="card">
+<div class="scroll">
+<table>
+<thead><tr>
+  <th>標的</th><th class="n">權重</th><th class="n">前收</th><th class="n">晨報估開盤</th><th class="n">實際開盤</th><th class="n">實際收盤</th><th class="n">漲跌%</th><th>評分</th><th>為什麼</th>
+</tr></thead>
+<tbody>
+<tr><td>2308 台達電</td><td class="n">19.73%</td><td class="n">940</td><td class="n">926～940</td><td class="n down">916</td><td class="n">919</td><td class="n down">−2.23%</td><td><span class="tag t-miss">落差</span></td><td>晨報「0.25 折＋下緣不低於 −1.5%（926）」的地板被擊穿，實際開在 −2.55%。最大權重卻踩到這個規則錯誤。</td></tr>
+<tr><td>3661 世芯-KY</td><td class="n">19.39%</td><td class="n">4,040</td><td class="n">3,880～4,000</td><td class="n">3,965</td><td class="n up">4,090</td><td class="n up">+1.24%</td><td><span class="tag t-part">部分</span></td><td>開盤命中、收盤落差。逆勢收紅來自自身業績：11 月營收創單月新高、連兩月破百億，前 11 月 480.6 億年增 72.6%，3 奈米 CSP 加速器已大量出貨。族群連動完全沒看到這條。</td></tr>
+<tr><td>3231 緯創</td><td class="n">10.22%</td><td class="n">146.5</td><td class="n">144.5～147</td><td class="n">145.5</td><td class="n">141</td><td class="n down">−3.75%</td><td><span class="tag t-part">部分</span></td><td>開盤準，收盤跌幅遠超預期。晨報期待的「甲骨文盤後 +4% 帶動 AI 組裝」完全沒有出現。已失守成本線 147.77。</td></tr>
+<tr><td>2449 京元電子</td><td class="n">8.84%</td><td class="n">159</td><td class="n">155～158</td><td class="n">157</td><td class="n">151</td><td class="n down">−5.03%</td><td><span class="tag t-part">部分</span></td><td>全組合第二弱。0050 換股 12/18 刪除的被動賣壓持續發酵，晨報有提到卻沒反映在跌幅預期上。</td></tr>
+<tr><td>2376 技嘉</td><td class="n">7.96%</td><td class="n">209</td><td class="n">206～210</td><td class="n up">209.5</td><td class="n">204</td><td class="n down">−2.39%</td><td><span class="tag t-hit">命中</span></td><td>開盤小紅後走低，型態與大盤一致。晨報收盤未給方向。</td></tr>
+<tr><td>2454 聯發科</td><td class="n">7.49%</td><td class="n">3,450</td><td class="n">3,400～3,450</td><td class="n">3,395</td><td class="n">3,355</td><td class="n down">−2.75%</td><td><span class="tag t-part">部分</span></td><td>開盤低於下緣 5 元。晨報已自行標註訊號逾六成來自 QCOM −4.69% 單一標的，結果偏空方向是對的。</td></tr>
+<tr><td>2368 金像電</td><td class="n">6.95%</td><td class="n">640</td><td class="n">620～640</td><td class="n">630</td><td class="n">623</td><td class="n down">−2.66%</td><td><span class="tag t-hit">命中</span></td><td>晨報給「弱」✓。目標價下修 1,400→1,050、CB 籌資送件、外資調節 PCB，三個理由都成立。跌幅反而小於同族群欣興，相對抗跌。</td></tr>
+<tr><td>2330 台積電</td><td class="n">6.69%</td><td class="n">2,050</td><td class="n">2,000～2,035</td><td class="n">2,000</td><td class="n">2,000</td><td class="n down">−2.44%</td><td><span class="tag t-hit">命中</span></td><td>開盤正中估區間下緣。盤中低 1,995 跌破 2,000 後尾盤收回，晨報設定的關鍵價 2,000 確實發揮支撐作用。</td></tr>
+<tr><td>2327 國巨</td><td class="n">3.87%</td><td class="n">324</td><td class="n">318～324</td><td class="n up">326.5</td><td class="n up">330</td><td class="n up">+1.85%</td><td><span class="tag t-miss">落差</span></td><td><b>今日最明確的個股誤判。</b>晨報只看 VSH −3.19%／APH −2.40%／TEL −1.70% 全黑就給「弱」，忽略該檔已自高點深跌逾五成的位階效應。被動元件族群整體突圍（華新科盤中 +3.13%、華容 +3.56%），分析師解讀為「跌不動就漲」、深跌後分批布局。</td></tr>
+<tr><td>3037 欣興</td><td class="n">3.15%</td><td class="n">605</td><td class="n">590～605</td><td class="n">599</td><td class="n">564</td><td class="n down">−6.78%</td><td><span class="tag t-part">部分</span></td><td>方向命中（晨報給「弱」✓），但幅度嚴重低估——下行參考價 590 當天就被貫穿，盤中最低 545。晨報提到的庫藏股護盤未能限制跌幅。</td></tr>
+<tr><td>2383 台光電</td><td class="n">2.97%</td><td class="n">3,660</td><td class="n">3,580～3,660</td><td class="n">3,640</td><td class="n">3,550</td><td class="n down">−3.01%</td><td><span class="tag t-part">部分</span></td><td>開盤準，收盤跌破晨報下行參考 3,575。12/14 曾是 PCB 少數收紅者，今日補跌。</td></tr>
+<tr><td>6412 群電</td><td class="n">2.73%</td><td class="n">49.45</td><td class="n">48.75～49.6</td><td class="n">49.45</td><td class="n">49.00</td><td class="n down">−0.91%</td><td><span class="tag t-hit">命中</span></td><td>平盤開出，全組合最抗跌的一檔。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:12px">逐檔命中統計（python 驗算）：開盤估<strong>命中 9</strong>／部分 2（2454、2327）／落差 1（2308）。晨報給方向的 3 檔「弱」：2368 ✓、3037 ✓、2327 ✗ → 2/3。其餘 9 檔標「不給方向」，不計分。<strong>持股命中：部分。</strong></p>
+</div>
+
+<div class="card">
+  <h3>組合層級檢討</h3>
+  <ul>
+    <li><b>單日表現</b>　昨日市值 <span class="num">1,830,890</span> → 今日 <span class="num">1,792,865</span>，單日 <span class="num down">−38,025（−2.08%）</span>，大盤 <span class="num down">−2.50%</span> → <span class="up">跑贏 0.42pp</span>。</li>
+    <li><b>累計</b>　總成本 <span class="num">2,657,413</span>、未實現 <span class="num down">−864,548（−32.53%）</span>，較昨日的 −31.10% 再擴大。成本線上<strong>只剩 3661 一檔</strong>（+4.97%）；3231 由 −0.86% 擴大為 −4.58%，已明確跌離成本線。</li>
+    <li><b>系統性偏誤：族群連動模型壓過了個股基本面。</b>晨報的組合預期是「PCB 續弱 或 AI 伺服器組跌逾 1.5% → 跑輸 0.3～0.8pp」。兩個條件今天<strong>都</strong>成立（3037 −6.78%、2368 −2.66%；2308 −2.23%、2376 −2.39%、3231 −3.75%），組合卻跑贏。原因是模型只做族群條件的定性加總、沒有用市值權重逐檔加權，也沒有納入個股業績動能——第二大權重 3661（19.39%）靠自己的營收利多收紅，單檔就足以翻轉整個組合的相對表現。</li>
+    <li><b>出貨訊號已觸發</b>　3661 盤中高 <span class="num">4,175</span> 已越過晨報自訂的出貨判定線 4,140，峰值漲幅 +135 收斂至 +50（回吐 63%，超過一半）→ 依晨報自己的規則「視為出貨、不續追」。明日晨報必須檢查此訊號是否延續。</li>
+  </ul>
+</div>
+
+<h2>四、檢討</h2>
+<div class="cols">
+  <div class="card right">
+    <h3>估對的（可留用）</h3>
+    <ul>
+      <li><b>開盤預估的方法論</b>　夜盤法 × 台積電法的交集，開盤 36,560.97 落在 36,500～36,800 區間內，連續多日有效。</li>
+      <li><b>台積電個股期夜盤為主錨</b>　CDF 隱含 2,025、ADR 腿 2,001.8，合成估 2,018，實際開 2,000、收 2,000。個股期這條錨今天又一次最準。</li>
+      <li><b>關鍵價的設定</b>　台積電 2,000 的支撐、大盤 36,593（夜盤低）作為情境三的分水嶺，兩者在盤中都真實發揮作用。</li>
+      <li><b>PCB 為最明確弱項</b>　這是晨報唯一敢明確給方向的族群判斷，而且是今天全場最弱的一塊。</li>
+      <li><b>籌碼與廣度警語</b>　廣度連兩日惡化、結算前外資淨空 9.06 萬口，兩個警語都兌現。</li>
+      <li><b>誠實標註訊號品質</b>　2454 標註「訊號逾六成來自 QCOM 單一標的」、2308 標註「GaN 內部方向相反」，這種自我標註讓今天的對帳可以精準定位問題，應保留。</li>
+    </ul>
+  </div>
+  <div class="card wrong">
+    <h3>估錯的（要修正）</h3>
+    <ul>
+      <li><b>傳導係數（最大問題）</b>　夜盤 −1.28% 取係數 0.7～0.9，實際全日係數 1.95。係數在開盤成交當下就該重估，而不是用夜盤一次定全日。</li>
+      <li><b>情境機率權重</b>　情境三的觸發條件寫得完全正確、當天幾乎全中，卻只給 35%。偏空前提同時成立時（費半收最低、夜盤收最低、廣度連兩日惡化、結算前日），型態偏單邊而非震盪。</li>
+      <li><b>開盤價地板規則</b>　AI 伺服器／電源「下緣不低於 −1.5%」的地板，在大盤跳空開低的日子被擊穿（2308 實際 −2.55%），而且踩到的是最大權重部位。</li>
+      <li><b>深跌股的「弱」判定</b>　2327 只憑美股對照全黑就給「弱」，忽略位階。距高點跌逾五成的標的，族群連動的解釋力大幅下降。</li>
+      <li><b>族群連動蓋過個股業績</b>　3661 的營收創高是公開資訊，卻完全沒有進入預估流程。</li>
+      <li><b>組合相對表現用定性規則下結論</b>　方向完全相反。必須改用市值權重逐檔加總。</li>
+      <li><b>幅度預估普遍偏保守</b>　3037（估下行 590、實際低 545）、2449（−5.03%）、3231（−3.75%）都顯示：在恐慌日，個股跌幅的下緣估得太淺。</li>
+      <li><b>資料品質</b>　今日無誤用數字。指數三源交叉驗證一致、逐檔採證交所官方 OHLC。缺口僅在於 14:35 時法人／融資／期貨未平倉尚未公布（屬時點問題，非查詢失敗）。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>五、帶進下一份晨報的修正</h2>
+<div class="card fix">
+<ol>
+  <li><b>傳導係數開盤重估（最高優先）</b>開盤成交後立即計算「實際開盤漲跌% ÷ 夜盤 TX 漲跌%」。若 ≥0.95，當日收盤估改以係數 1.5～2.0 重算，不得沿用夜盤的 0.7～0.9。<span class="note">今日：開盤係數 0.98、全日 1.95。</span></li>
+  <li><b>新增修正 16・單邊日權重規則</b>下列四項成立 ≥3 項時，「開低走低」情境權重拉到 ≥50%、「開低震盪」降到 ≤30%：(a) 費半跌逾 2.5% 且收當日最低；(b) 夜盤收盤距當日最低 &lt;100 點；(c) 廣度連兩日下跌家數&gt;上漲家數；(d) 結算前 1 個交易日且外資台指期淨空 &gt;8 萬口。<span class="note">今日四項全中，晨報卻給 45%／35%。</span></li>
+  <li><b>持股預估優先採用個股期夜盤</b>有個股期者以個股期為主錨（權重 ≥0.7），族群連動降為輔助。<span class="note">今日 2330 個股期誤差僅 1.2%；族群連動對 3661、2327 完全失效。</span></li>
+  <li><b>個股業績動能可否決族群連動</b>逐檔掃描「近 5 個交易日內是否有營收創高／法說會／大單／目標價調升」。有者不得僅憑族群連動給「弱」，也不得把開盤估壓到下緣。<span class="note">3661 即為今日反例。</span></li>
+  <li><b>放寬 AI 伺服器／電源的開盤地板</b>當夜盤隱含大盤開盤跌幅 &gt;1% 時，個股開盤估下緣地板由 −1.5% 放寬至 −3.0%。<span class="note">今日 2308 地板 926、實際開 916。</span></li>
+  <li><b>深跌股不得僅憑美股對照給「弱」</b>個股若距 60 日高點跌幅 &gt;40%，且美股對照股跌幅均 &lt;3.5%，一律改列「不給方向」。<span class="note">今日 2327 即屬此類，實際 +1.85%。</span></li>
+  <li><b>組合相對大盤改用市值權重加總</b>以各檔今日市值權重 × 逐檔預估漲跌幅加總，禁止只用族群條件的定性規則下結論。<span class="note">今日估「跑輸 0.3～0.8pp」、實際「跑贏 0.42pp」。</span></li>
+  <li><b>3661 出貨訊號追蹤</b>今日盤中高 4,175 已過出貨判定線 4,140、回吐 63%，依規則「視為出貨、不續追」。明日須檢查訊號是否延續（若再度衝高後收斂過半，即連兩日出貨訊號）。</li>
+  <li><b>資料時點提醒</b>明日晨報讀 12/15 列時，「外資買賣超(億)」為空屬正常（盤後 14:35 時尚未公布），請自行補查 12/15 的三大法人與外資期貨淨空口數，不要當成當日無資料。</li>
+</ol>
+</div>
+
+<footer>
+  <p><b>資料時點</b>　台股 2026/12/15 13:30 收盤；本報告撰寫於 2026/12/15 14:5x（台北）。</p>
+  <p><b>資料來源</b>　加權指數開高低收、逐檔 OHLC、漲跌家數、成交統計、類股指數＝臺灣證券交易所 MI_INDEX 官方資料（日期 20261215，瀏覽器直取，stat=OK）；指數收盤三源交叉驗證＝中央社、NOWnews、vocus 盤後整理，三者一致；台積電＝證交所官方＋中央社／NOWnews；個股消息＝經濟日報／聯合新聞網（世芯）、三立／鏡週刊（被動元件、資安族群）、Yahoo 財經（國巨）。所有漲跌幅、報酬率與組合統計以 python 驗算。</p>
+  <p><b>資料缺口</b>　12/15 之三大法人買賣超（BFI82U）、融資餘額（MI_MARGN）、期交所外資台指期未平倉、外資個股買賣超（T86），於 14:35 撰稿時皆尚未公布，屬未到公布時間而非查詢失敗，故本報告未列相關數字。均線位置引用晨報 12/14 值（季線 43,867.62、月線 39,223.7、年線 40,184.34、5 日線 38,066.56）；今日收盤 36,102.06 仍在四條均線之下。</p>
+  <p><b>歸因說明</b>　本報告的漲跌原因均為媒體與分析師的事後解讀，非唯一定論；不確定處已明確標示。</p>
+  <p><b>免責聲明</b>　本報告由 AI 整理，僅供研究參考，不構成投資建議。投資決策請自行判斷並承擔風險。</p>
+</footer>
+
+</div>
+</body>
+</html>
