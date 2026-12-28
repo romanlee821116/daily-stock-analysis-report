@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20261228 主動式ETF 資金流分析報告</title>
+<!--
+================================================================================
+  ETF 每日分析報告 — 版面樣板（唯一真相來源）
+  由 SOP「ETF每日追蹤 SOP（自動排程用）」第 6 節指定一律套用。
+  排程產報告時：只替換 {{...}} 佔位，CSS 與結構一律不得改動、不得自行增減章節。
+
+  佔位符：
+    «RUN_DATE»    run_date YYYYMMDD（台北時間 Asia/Taipei 的排程觸發日），同時是檔名 reports/«RUN_DATE».html
+    «SUBLINE»     標題下方那一行：run_date / as_of / 總規模
+    «LEDE_CLASS»  全體淨額 < 0 填 "lede down"，>= 0 填 "lede"
+    «LEDE»        一句話結論內文（開頭固定 <b>一句話結論：</b>）
+    «KPIS»        固定 6 張卡，順序不可變：
+                    全體淨買賣超 / 最大流入主題 / 最大流出主題 /
+                    最強共識買盤 / 最強共識賣壓 / 當日無異動
+    «SECTIONS»    第 1~7 節，編號與標題固定：
+                    1. 產業主題資金流（20 類，依淨額排序）
+                    2. 個股淨買超 / 淨賣超前 10
+                    3. 多檔共識訊號（同方向 ≥ 3 檔）
+                    4. 00981A 專章（規模 X 億，占全體 Y%）
+                    5. 其他值得注意的操作
+                    6. 全體 22 檔淨買賣超一覽
+                    7. 方法與注意事項
+    «FOOTER»      資料來源與免責
+
+  KPI 卡片一律三層，長字串放 .n，不得塞進 .v（.v 是 21px 大字，會換行破版）：
+    <div class="kpi"><div class="k">標籤</div>
+      <div class="v pos|neg">短值</div>
+      <div class="n">補充小字</div></div>
+
+  長條圖兩種：
+    置中發散（主題、22 檔一覽）：
+      <div class="axis"><div class="bar pos|neg" style="width:N%"></div><div class="mid"></div></div>
+      N = |值| / 該表最大絕對值 * 50
+    靠左（個股排行）：
+      <div class="axis l"><div class="bar pos|neg" style="width:N%"></div></div>
+      N = |值| / 該表最大絕對值 * 100
+
+  表格一律包 <div class="scroll"> 以便手機橫向捲動。數字欄加 class="num"。
+================================================================================
+-->
+<style>
+:root{--bg:#fcfcfb;--fg:#1f1f1e;--dim:#6b6b66;--line:#e4e4df;--card:#ffffff;--pos:#2a78d6;--neg:#e34948;--posbg:#2a78d61a;--negbg:#e349481a}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#ececea;--dim:#9a9a94;--line:#333331;--card:#232321;--pos:#3987e5;--neg:#e66767}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif;line-height:1.6;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:22px 0 8px;color:var(--dim)}
+.sub{color:var(--dim);font-size:13.5px;margin-bottom:22px}
+.lede{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--pos);border-radius:7px;padding:16px 18px;margin:22px 0}
+.lede.down{border-left-color:var(--neg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.kpi .k{font-size:11.5px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.kpi .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .n{font-size:12.5px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dim{color:var(--dim)}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.lbl{white-space:nowrap}
+.barcell{width:46%;min-width:150px}
+.axis{position:relative;height:15px;background:transparent}
+.axis .mid{position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:var(--line)}
+.axis .bar{position:absolute;top:2px;height:11px;border-radius:2px}
+.axis .bar.pos{left:50%;background:var(--pos)}
+.axis .bar.neg{right:50%;background:var(--neg)}
+.axis.l .bar{left:0;right:auto}
+.axis.l .bar.neg{left:0;right:auto;background:var(--neg)}
+ul{padding-left:20px} li{margin:5px 0}
+.note{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:var(--line);color:var(--dim);margin-right:4px}
+.scroll{overflow-x:auto}
+code{font-size:12.5px;background:var(--line);padding:1px 5px;border-radius:3px}
+</style>
+</head><body><div class="wrap">
+<h1>20261228 主動式ETF 資金流分析報告</h1>
+<div class="sub">執行日 2026-12-28（台北時間）｜資料日：22 檔全部 20261224（<b>投信未公告新資料，與 20261225 報告同一資料日</b>）｜追蹤 22 檔主動式 ETF，總規模 8,509.3 億元</div>
+
+<div class="lede">
+<b>一句話結論：</b>全體小幅淨流入 <b>+8.50 億</b>，但這是一檔撐起來的盤——00406A 單日買超 16.52 億（鴻海、大聯大）貢獻了全體 47% 的毛買，扣掉它全體反而是淨流出 <b>−7.55 億</b>；真正的共同方向是<b>賣載板 / CCL / 測試介面（IC載板 −3.53、封測 −3.81、連接器 −6.02 億），買 AI 伺服器 ODM 與電子通路</b>，且 22 檔裡有 10 檔全日按兵不動。
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="k">全體淨買賣超</div><div class="v pos">+8.50 億</div><div class="n">買 35.06 ／ 賣 26.57 億</div></div>
+<div class="kpi"><div class="k">最大流入主題</div><div class="v pos">+13.68 億</div><div class="n">AI伺服器ODM（4 檔買、0 檔賣）</div></div>
+<div class="kpi"><div class="k">最大流出主題</div><div class="v neg">−6.02 億</div><div class="n">連接器/機構件（1 檔買、3 檔賣）</div></div>
+<div class="kpi"><div class="k">最強共識買盤</div><div class="v pos">+2.95 億</div><div class="n">2313 華通，3 檔同買，規模共識 +34.2%</div></div>
+<div class="kpi"><div class="k">最強共識賣壓</div><div class="v neg">−2.36 億</div><div class="n">6510 精測，3 檔同賣，規模共識 −7.0%</div></div>
+<div class="kpi"><div class="k">當日無異動</div><div class="v">10 / 22</div><div class="n">含僅調整衍生品的 00404A</div></div>
+</div>
+
+<h2>1. 產業主題資金流</h2>
+<p class="note">20 類全列，依淨額排序。金額單位億元；買/賣方檔數已去重（同一 ETF 在同一主題只計一次，以該主題內淨額定方向）。</p>
+<div class="scroll"><table>
+<thead><tr><th>主題</th><th class="num">淨額</th><th>　</th><th class="num">買超</th><th class="num">賣超</th><th class="num">買/賣檔數</th></tr></thead>
+<tbody><tr><td class="lbl">AI伺服器ODM</td><td class="num pos">+13.68</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:50.0%"></div><div class="mid"></div></div></td><td class="num pos">13.68</td><td class="num neg">0.00</td><td class="num dim">4 / 0</td></tr><tr><td class="lbl">電子通路</td><td class="num pos">+5.80</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:21.2%"></div><div class="mid"></div></div></td><td class="num pos">5.80</td><td class="num neg">0.00</td><td class="num dim">2 / 0</td></tr><tr><td class="lbl">PCB</td><td class="num pos">+3.58</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:13.1%"></div><div class="mid"></div></div></td><td class="num pos">3.70</td><td class="num neg">-0.12</td><td class="num dim">4 / 2</td></tr><tr><td class="lbl">IC設計/ASIC</td><td class="num pos">+2.57</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:9.4%"></div><div class="mid"></div></div></td><td class="num pos">2.57</td><td class="num neg">0.00</td><td class="num dim">3 / 0</td></tr><tr><td class="lbl">工控與重電</td><td class="num pos">+2.57</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:9.4%"></div><div class="mid"></div></div></td><td class="num pos">2.57</td><td class="num neg">0.00</td><td class="num dim">3 / 0</td></tr><tr><td class="lbl">散熱與電源</td><td class="num pos">+2.15</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:7.9%"></div><div class="mid"></div></div></td><td class="num pos">2.61</td><td class="num neg">-0.47</td><td class="num dim">2 / 1</td></tr><tr><td class="lbl">網通/光通訊</td><td class="num pos">+1.13</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:4.1%"></div><div class="mid"></div></div></td><td class="num pos">1.13</td><td class="num neg">0.00</td><td class="num dim">3 / 0</td></tr><tr><td class="lbl">傳產與其他</td><td class="num pos">+0.54</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:2.0%"></div><div class="mid"></div></div></td><td class="num pos">0.54</td><td class="num neg">0.00</td><td class="num dim">4 / 0</td></tr><tr><td class="lbl">金融</td><td class="num pos">+0.45</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:1.6%"></div><div class="mid"></div></div></td><td class="num pos">0.56</td><td class="num neg">-0.12</td><td class="num dim">1 / 1</td></tr><tr><td class="lbl">面板光學LED</td><td class="num pos">+0.15</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.6%"></div><div class="mid"></div></div></td><td class="num pos">0.15</td><td class="num neg">0.00</td><td class="num dim">1 / 0</td></tr><tr><td class="lbl">被動元件</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num dim">0 / 0</td></tr><tr><td class="lbl">電信</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num dim">0 / 0</td></tr><tr><td class="lbl">消費電子零組件</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num dim">0 / 0</td></tr><tr><td class="lbl">半導體設備材料</td><td class="num neg">-0.73</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:2.7%"></div><div class="mid"></div></div></td><td class="num pos">0.19</td><td class="num neg">-0.93</td><td class="num dim">1 / 1</td></tr><tr><td class="lbl">CCL與上游材料</td><td class="num neg">-1.91</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:7.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">-1.91</td><td class="num dim">0 / 3</td></tr><tr><td class="lbl">晶圓代工</td><td class="num neg">-3.42</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:12.5%"></div><div class="mid"></div></div></td><td class="num pos">0.27</td><td class="num neg">-3.69</td><td class="num dim">1 / 2</td></tr><tr><td class="lbl">IC載板(ABF/BT)</td><td class="num neg">-3.53</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:12.9%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">-3.53</td><td class="num dim">0 / 3</td></tr><tr><td class="lbl">封測與測試介面</td><td class="num neg">-3.81</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:13.9%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">-3.81</td><td class="num dim">0 / 5</td></tr><tr><td class="lbl">記憶體</td><td class="num neg">-4.70</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:17.2%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">-4.70</td><td class="num dim">0 / 2</td></tr><tr><td class="lbl">連接器/機構件</td><td class="num neg">-6.02</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:22.0%"></div><div class="mid"></div></div></td><td class="num pos">0.22</td><td class="num neg">-6.24</td><td class="num dim">1 / 3</td></tr></tbody></table></div>
+
+<h2>2. 個股淨買超 / 淨賣超前 10</h2>
+<h3>淨買超前 10</h3>
+<div class="scroll"><table>
+<thead><tr><th>個股</th><th class="num">淨額</th><th>　</th><th class="num">買/賣檔數</th><th class="num">規模共識</th><th>主題</th></tr></thead>
+<tbody><tr><td class="lbl">2317 鴻海</td><td class="num pos">+9.00</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:100.0%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+2.20%</td><td class="dim">AI伺服器ODM</td></tr><tr><td class="lbl">3702 大聯大</td><td class="num pos">+5.68</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:63.1%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+2.20%</td><td class="dim">電子通路</td></tr><tr><td class="lbl">6669 緯穎</td><td class="num pos">+4.19</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:46.5%"></div></div></td><td class="num dim">2 / 0</td><td class="num pos">+55.36%</td><td class="dim">AI伺服器ODM</td></tr><tr><td class="lbl">2313 華通</td><td class="num pos">+2.95</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:32.7%"></div></div></td><td class="num dim">3 / 0</td><td class="num pos">+34.20%</td><td class="dim">PCB</td></tr><tr><td class="lbl">2301 光寶科</td><td class="num pos">+2.37</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:26.3%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+34.96%</td><td class="dim">散熱與電源</td></tr><tr><td class="lbl">1519 華城</td><td class="num pos">+1.83</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:20.4%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+2.20%</td><td class="dim">工控與重電</td></tr><tr><td class="lbl">3661 世芯-KY</td><td class="num pos">+1.65</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:18.3%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+20.40%</td><td class="dim">IC設計/ASIC</td></tr><tr><td class="lbl">3529 力旺</td><td class="num pos">+0.92</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:10.2%"></div></div></td><td class="num dim">2 / 0</td><td class="num pos">+11.06%</td><td class="dim">IC設計/ASIC</td></tr><tr><td class="lbl">2345 智邦</td><td class="num pos">+0.81</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:9.0%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+3.25%</td><td class="dim">網通/光通訊</td></tr><tr><td class="lbl">3711 日月光投控</td><td class="num pos">+0.78</td><td class="barcell"><div class="axis l"><div class="bar pos" style="width:8.6%"></div></div></td><td class="num dim">1 / 0</td><td class="num pos">+3.25%</td><td class="dim">封測與測試介面</td></tr></tbody></table></div>
+<h3>淨賣超前 10</h3>
+<div class="scroll"><table>
+<thead><tr><th>個股</th><th class="num">淨額</th><th>　</th><th class="num">買/賣檔數</th><th class="num">規模共識</th><th>主題</th></tr></thead>
+<tbody><tr><td class="lbl">3665 貿聯-KY</td><td class="num neg">-5.55</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:100.0%"></div></div></td><td class="num dim">0 / 2</td><td class="num neg">-8.38%</td><td class="dim">連接器/機構件</td></tr><tr><td class="lbl">2408 南亞科</td><td class="num neg">-4.70</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:84.7%"></div></div></td><td class="num dim">0 / 2</td><td class="num neg">-55.36%</td><td class="dim">記憶體</td></tr><tr><td class="lbl">2303 聯電</td><td class="num neg">-3.62</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:65.2%"></div></div></td><td class="num dim">0 / 1</td><td class="num neg">-34.96%</td><td class="dim">晶圓代工</td></tr><tr><td class="lbl">6510 精測</td><td class="num neg">-2.36</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:42.6%"></div></div></td><td class="num dim">0 / 3</td><td class="num neg">-6.99%</td><td class="dim">封測與測試介面</td></tr><tr><td class="lbl">6223 旺矽</td><td class="num neg">-2.22</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:40.0%"></div></div></td><td class="num dim">0 / 3</td><td class="num neg">-4.03%</td><td class="dim">封測與測試介面</td></tr><tr><td class="lbl">3037 欣興</td><td class="num neg">-2.12</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:38.2%"></div></div></td><td class="num dim">0 / 2</td><td class="num neg">-3.76%</td><td class="dim">IC載板(ABF/BT)</td></tr><tr><td class="lbl">8046 南電</td><td class="num neg">-1.41</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:25.4%"></div></div></td><td class="num dim">0 / 3</td><td class="num neg">-4.36%</td><td class="dim">IC載板(ABF/BT)</td></tr><tr><td class="lbl">6187 萬潤</td><td class="num neg">-0.93</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:16.7%"></div></div></td><td class="num dim">0 / 1</td><td class="num neg">-3.25%</td><td class="dim">半導體設備材料</td></tr><tr><td class="lbl">6805 富世達</td><td class="num neg">-0.80</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:14.4%"></div></div></td><td class="num dim">0 / 1</td><td class="num neg">-0.51%</td><td class="dim">連接器/機構件</td></tr><tr><td class="lbl">2383 台光電</td><td class="num neg">-0.78</td><td class="barcell"><div class="axis l"><div class="bar neg" style="width:14.0%"></div></div></td><td class="num dim">0 / 1</td><td class="num neg">-3.25%</td><td class="dim">CCL與上游材料</td></tr></tbody></table></div>
+<p class="note">規模共識 ＝（買方 ETF 規模總和 − 賣方 ETF 規模總和）÷ 22 檔總規模 8,509.3 億 × 100，衡量方向的規模廣度。</p>
+
+<h2>3. 多檔共識訊號（同方向 ≥ 3 檔）</h2>
+<div class="scroll"><table>
+<thead><tr><th>個股</th><th>方向</th><th class="num">淨額</th><th>主題</th><th>參與 ETF</th></tr></thead>
+<tbody><tr><td class="lbl">2313 華通</td><td><span class="pos">買方 3 檔</span></td><td class="num pos">+2.95</td><td class="dim">PCB</td><td><span class="tag">00403A 統一台股升級50</span><span class="tag">00991A 復華台灣未來50</span><span class="tag">00407A 凱基台灣</span></td></tr><tr><td class="lbl">6510 精測</td><td><span class="neg">賣方 3 檔</span></td><td class="num neg">-2.36</td><td class="dim">封測與測試介面</td><td><span class="tag">00982A 群益台灣強棒</span><span class="tag">00995A 中信台灣卓越</span><span class="tag">00996A 兆豐台灣豐收</span></td></tr><tr><td class="lbl">6223 旺矽</td><td><span class="neg">賣方 3 檔</span></td><td class="num neg">-2.22</td><td class="dim">封測與測試介面</td><td><span class="tag">00407A 凱基台灣</span><span class="tag">00995A 中信台灣卓越</span><span class="tag">00410A 永豐科技趨勢</span></td></tr><tr><td class="lbl">8046 南電</td><td><span class="neg">賣方 3 檔</span></td><td class="num neg">-1.41</td><td class="dim">IC載板(ABF/BT)</td><td><span class="tag">00407A 凱基台灣</span><span class="tag">00995A 中信台灣卓越</span><span class="tag">00996A 兆豐台灣豐收</span></td></tr></tbody></table></div>
+<p class="note">今日唯一達到 3 檔共識的買方是 2313 華通；賣方共識全部集中在 PCB 上游與測試介面（6510 精測、6223 旺矽、8046 南電），三檔的賣方名單高度重疊，顯示同一波減碼。</p>
+
+<h2>4. 00981A 專章（規模 2,975 億，占全體 35.0%）</h2>
+<p>單日 <b class="pos">買 4.54 億</b> / <b class="neg">賣 3.63 億</b>，<b class="pos">淨 +0.91 億</b>，換手率 <b>0.27%</b>，持股 43 檔。以全體 35.0% 的規模只貢獻 13.3% 的毛成交，當日操作偏保守。</p>
+<div class="scroll"><table>
+<thead><tr><th>異動</th><th class="num">股數變化</th><th class="num">金額(億)</th><th class="num">權重</th></tr></thead>
+<tbody><tr><td class="lbl">減2303 聯電</td><td class="num">-4,403,000</td><td class="num neg">-3.62</td><td class="num dim">1.59 → 1.38%</td></tr><tr><td class="lbl">加2301 光寶科</td><td class="num">+1,100,000</td><td class="num pos">+2.37</td><td class="num dim">0.05 → 0.15%</td></tr><tr><td class="lbl">加6669 緯穎</td><td class="num">+130,000</td><td class="num pos">+2.18</td><td class="num dim">2.65 → 2.86%</td></tr><tr><td class="lbl">剔2408 南亞科</td><td class="num">-1,000</td><td class="num neg">-0.00</td><td class="num dim">0.00 → 0.00%</td></tr><tr><td class="lbl">剔4958 臻鼎-KY</td><td class="num">-1,000</td><td class="num neg">-0.00</td><td class="num dim">0.00 → 0.00%</td></tr></tbody></table></div>
+<h3>減碼與權重背離的解讀</h3>
+<ul>
+<li><b>賣出只有一筆實質部位</b>：聯電 −440.3 萬股（−10%）、−3.62 億，權重 1.59 → 1.38%。股數與權重同向下降，是真正的減碼，不是股價效應。SOP 要求的「減碼前 6 大」今日不成立——00981A 當日只有 1 筆減碼加 2 筆剔除。</li>
+<li><b>兩筆剔除是清零股</b>：南亞科與臻鼎-KY 各 1,000 股、合計僅 −0.005 億，前權重都是 0.00%，屬帳務清理，不應解讀為看壞。真正砍南亞科的是 00403A（−170 萬股 / −4.70 億）。</li>
+<li><b>加碼集中在電源與 AI 機櫃</b>：光寶科 +110 萬股（+185.8%）權重 0.05 → 0.15%，緯穎 +13 萬股權重 2.65 → 2.86%。緯穎加碼幅度只有 3.34%，權重卻跳 0.21 個百分點，<b>多數來自股價上漲而非買進</b>，不要把權重升幅當成加碼力道。</li>
+</ul>
+
+<h2>5. 其他值得注意的操作</h2>
+<ul>
+<li><b>00406A 中信台灣收益（換手率 9.07%，全體第二高）</b>：單日買超 16.52 億，占全體毛買 47%。鴻海 +400 萬股（+9.00 億，權重 0.28 → 0.74%）、大聯大 +600 萬股（+5.68 億，0.28 → 0.59%）、華城 +30 萬股（+1.83 億）。同時臺指選擇權空頭部位由 −15,322 口增至 −17,322 口（再賣 2,000 口），<b>非股票部位不計入金額統計</b>，但方向上是加大避險。全體 +8.50 億的淨流入，幾乎完全由這一檔撐起。</li>
+<li><b>00996A 兆豐台灣豐收（換手率 9.46%，全體最高）</b>：整批換股。剔除 5 檔——富世達 −0.80 億、欣興 −0.73 億、台燿 −0.67 億、精測 −0.60 億、南電 −0.35 億，<b>全部是 PCB 上游載板 / CCL / 測試介面</b>；新進 4 檔力旺、文曄、信邦、長榮航太，加碼上銀、昇達科、騰輝電子。規模只有 43.5 億，卻是今天主題輪動最乾淨的一檔。</li>
+<li><b>00992A 群益台灣科技創新（唯一只賣不買）</b>：單筆砍貿聯-KY −38.5 萬股（−33.4%）、−4.43 億，權重 3.79 → 2.46%。加上 00407A 同步減 −1.13 億，貿聯-KY 成為當日個股淨賣超冠軍（−5.55 億）。</li>
+<li><b>00407A 凱基台灣（6 筆減碼全在同一條供應鏈）</b>：旺矽 −1.51 億、欣興 −1.39 億、貿聯 −1.13 億、萬潤 −0.93 億、南電 −0.78 億、台光電 −0.78 億，買進智邦、華通、日月光投控。與 00996A 的方向完全一致：<b>賣載板與測試介面、買網通與下游封測</b>。</li>
+<li><b>00410A 永豐科技趨勢</b>：持股僅 16 檔，剔除旺矽（前權重 3.17%、−0.59 億）換加碼大立光 +4,000 股（+0.15 億），單日換手率 4.65%，小規模高集中度的檔位移動一筆就很顯著。</li>
+<li><b>00404A 聯博台灣動能收益50</b>：個股零異動，但調整了 5 筆衍生品——臺股期貨 01/27 減 1 口、台指選擇權 01/27 39300 買權轉倉至 39500、02/27 40300 轉 40600。依規則<b>非股票部位不計入金額統計</b>，僅在此註記。</li>
+<li><b>10 檔全日無個股異動</b>：00400A、00405A、00408A、00980A、00984A、00985A、00993A、00994A、00999A，以及個股零異動的 00404A。22 檔裡有接近一半按兵不動，是今天成交金額偏低（毛額 61.63 億）的主因。</li>
+</ul>
+
+<h2>6. 全體 22 檔淨買賣超一覽</h2>
+<div class="scroll"><table>
+<thead><tr><th>ETF</th><th class="num">規模(億)</th><th class="num">淨額</th><th>　</th><th class="num">買超</th><th class="num">賣超</th><th class="num">換手率</th><th class="num">持股</th><th class="num">加/減/新/剔</th></tr></thead>
+<tbody><tr><td class="lbl">00406A 中信台灣收益</td><td class="num dim">187.3</td><td class="num pos">+16.05</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:50.0%"></div><div class="mid"></div></div></td><td class="num pos">16.52</td><td class="num neg">-0.47</td><td class="num">9.07%</td><td class="num dim">58</td><td class="num dim">3/1/0/0</td></tr><tr><td class="lbl">00991A 復華台灣未來50</td><td class="num dim">898.0</td><td class="num pos">+1.63</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:5.1%"></div><div class="mid"></div></div></td><td class="num pos">1.63</td><td class="num neg">0.00</td><td class="num">0.18%</td><td class="num dim">45</td><td class="num dim">2/0/0/0</td></tr><tr><td class="lbl">00403A 統一台股升級50</td><td class="num dim">1736.0</td><td class="num pos">+1.16</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:3.6%"></div><div class="mid"></div></div></td><td class="num pos">5.86</td><td class="num neg">-4.70</td><td class="num">0.61%</td><td class="num dim">45</td><td class="num dim">5/0/1/1</td></tr><tr><td class="lbl">00981A 統一台股增長</td><td class="num dim">2975.0</td><td class="num pos">+0.91</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:2.8%"></div><div class="mid"></div></div></td><td class="num pos">4.54</td><td class="num neg">-3.63</td><td class="num">0.27%</td><td class="num dim">43</td><td class="num dim">2/1/0/2</td></tr><tr><td class="lbl">00987A 台新臺灣優勢成長</td><td class="num dim">26.9</td><td class="num pos">+0.03</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.1%"></div><div class="mid"></div></div></td><td class="num pos">0.54</td><td class="num neg">-0.51</td><td class="num">3.92%</td><td class="num dim">18</td><td class="num dim">0/0/1/1</td></tr><tr><td class="lbl">00995A 中信台灣卓越</td><td class="num dim">50.5</td><td class="num pos">+0.02</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.1%"></div><div class="mid"></div></div></td><td class="num pos">1.41</td><td class="num neg">-1.38</td><td class="num">5.53%</td><td class="num dim">51</td><td class="num dim">4/3/2/1</td></tr><tr><td class="lbl">00405A 富邦台灣龍耀</td><td class="num dim">302.3</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">34</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00400A 國泰台股動能高息</td><td class="num dim">298.2</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">56</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00980A 野村臺灣優選</td><td class="num dim">201.3</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">47</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00999A 野村臺灣高息</td><td class="num dim">122.4</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">59</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00985A 野村台灣 50</td><td class="num dim">102.7</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">50</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00993A 安聯台灣</td><td class="num dim">100.4</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">50</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00984A 安聯台灣高息</td><td class="num dim">100.3</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">87</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00994A 第一金台股優勢</td><td class="num dim">52.1</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">32</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00404A 聯博台灣動能收益50</td><td class="num dim">33.6</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">50</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00408A 第一金優股息</td><td class="num dim">16.2</td><td class="num pos">+0.00</td><td class="barcell"><div class="axis"><div class="bar pos" style="width:0.0%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">0.00</td><td class="num">0.00%</td><td class="num dim">37</td><td class="num dim">0/0/0/0</td></tr><tr><td class="lbl">00401A 摩根台灣鑫收</td><td class="num dim">32.4</td><td class="num neg">-0.04</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:0.1%"></div><div class="mid"></div></div></td><td class="num pos">0.31</td><td class="num neg">-0.35</td><td class="num">2.05%</td><td class="num dim">55</td><td class="num dim">1/3/1/0</td></tr><tr><td class="lbl">00982A 群益台灣強棒</td><td class="num dim">500.6</td><td class="num neg">-0.09</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:0.3%"></div><div class="mid"></div></div></td><td class="num pos">0.75</td><td class="num neg">-0.84</td><td class="num">0.32%</td><td class="num dim">49</td><td class="num dim">1/1/0/0</td></tr><tr><td class="lbl">00410A 永豐科技趨勢</td><td class="num dim">16.1</td><td class="num neg">-0.44</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:1.4%"></div><div class="mid"></div></div></td><td class="num pos">0.15</td><td class="num neg">-0.59</td><td class="num">4.65%</td><td class="num dim">16</td><td class="num dim">1/0/0/1</td></tr><tr><td class="lbl">00996A 兆豐台灣豐收</td><td class="num dim">43.5</td><td class="num neg">-2.19</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:6.8%"></div><div class="mid"></div></div></td><td class="num pos">0.96</td><td class="num neg">-3.15</td><td class="num">9.46%</td><td class="num dim">49</td><td class="num dim">3/0/4/5</td></tr><tr><td class="lbl">00407A 凱基台灣</td><td class="num dim">276.6</td><td class="num neg">-4.12</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:12.8%"></div><div class="mid"></div></div></td><td class="num pos">2.39</td><td class="num neg">-6.51</td><td class="num">3.22%</td><td class="num dim">50</td><td class="num dim">3/6/0/0</td></tr><tr><td class="lbl">00992A 群益台灣科技創新</td><td class="num dim">436.9</td><td class="num neg">-4.43</td><td class="barcell"><div class="axis"><div class="bar neg" style="width:13.8%"></div><div class="mid"></div></div></td><td class="num pos">0.00</td><td class="num neg">-4.43</td><td class="num">1.01%</td><td class="num dim">42</td><td class="num dim">0/1/0/0</td></tr></tbody></table></div>
+
+<h2>7. 方法與注意事項</h2>
+<ul>
+<li><b>資料日未更新</b>：22 檔的 <code>as_of</code> 全部是 <b>20261224</b>，與前一份報告（<code>20261225.html</code>）相同，投信尚未公告 12/25 的新資料。本報告內容與前一份實質相同，僅以執行日 20261228 重新產出；Notion「ETF每日異動追蹤」資料庫依 SOP 第 7 節<b>不重複建筆</b>（20261224 的 22 筆已存在）。</li>
+<li><b>資料日一致性</b>：22 檔全部為 20261224，無落後檔。</li>
+<li><b>加權方式</b>：以實際成交金額（<code>ntd</code>）彙總，金額本身已反映規模差異，未再另外乘上規模權重。00981A 占總規模 35.0%，自然權重最大。</li>
+<li><b>權重變化含股價效應</b>：權重上升不等於加碼。今日最清楚的反例是 00991A 的力旺——<b>加碼 2 萬股（+5.41%），權重卻從 2.94% 降到 2.92%</b>，買進的股數不足以抵銷當日股價相對跌幅。判讀方向一律以<b>股數與金額</b>為準，不看權重。</li>
+<li><b>檔數共識可能與金額共識相反</b>：南亞科帳面上是「2 檔同向剔除」，但 −4.70 億裡 99.9% 來自 00403A（−170 萬股），00981A 只剔除 1,000 股（−0.003 億）。看檔數會誤以為是兩家投信的共同決策，實際上是單一大檔的動作。同理，貿聯-KY 只有 2 檔賣出卻是金額最大的賣壓（−5.55 億），而 3 檔共識的精測只有 −2.36 億。<b>共識看檔數，力道看金額</b>。</li>
+<li><b>非股票部位排除</b>：00406A 的臺指選擇權（空頭 −17,322 口，當日再賣 2,000 口）與 00404A 的 5 筆臺股期貨／台指選擇權，<code>ntd</code> 無有效值，<b>不計入任何金額統計</b>，僅在文字中註記筆數與方向。</li>
+<li><b>本日出現但分類表尚未建檔的個股（11 檔）</b>：已依主要業務就近歸類，下次請手動補進 SOP 第 3 節：
+2382 廣達、2357 華碩（→ AI伺服器ODM）；3105 穩懋（→ 晶圓代工）；3529 力旺（→ IC設計/ASIC）；1519 華城、2049 上銀（→ 工控與重電）；3023 信邦（→ 連接器/機構件）；6505 台塑化、1216 統一、2645 長榮航太、2548 華固（→ 傳產與其他）。</li>
+<li><b>規模資料</b>：採 SOP 第 2 節的規模表（總計 8,509.3 億）。規模會隨淨值與申贖變化，建議定期校正；目前未發現明顯失真。</li>
+<li><b>新 ETF</b>：本日未發現追蹤清單外的新主動式 ETF，22 檔清單不變。</li>
+</ul>
+
+<p class="note" style="margin-top:34px">資料來源：各投信每日持股公告（etfedge.xyz 彙整）。金額以公告股數變化與當日成交價估算，單位億元新台幣；非股票部位（期貨、選擇權）不計入金額統計。本報告為量化彙整，不構成投資建議。</p>
+</div></body></html>
