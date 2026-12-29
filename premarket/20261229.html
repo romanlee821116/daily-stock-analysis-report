@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股盤前晨報 2026/12/29（二）</title>
+<style>
+:root{--bg:#f4f4f1;--card:#fcfcfb;--text:#0b0b0b;--text2:#52514e;--line:#e2e1dc;--up:#d03b3b;--down:#0ca30c;--accentbg:rgba(208,59,59,.06);--upbg:rgba(208,59,59,.08);--downbg:rgba(12,163,12,.08);--notebg:#fdf6e3;--amber:#d9a21b}
+@media (prefers-color-scheme:dark){:root{--bg:#131312;--card:#1a1a19;--text:#ffffff;--text2:#c3c2b7;--line:#33332f;--up:#e66767;--down:#3cbf3c;--accentbg:rgba(230,103,103,.10);--upbg:rgba(230,103,103,.14);--downbg:rgba(60,191,60,.14);--notebg:#2a261b;--amber:#d9a21b}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1a1a19;--text:#ffffff;--text2:#c3c2b7;--line:#33332f;--up:#e66767;--down:#3cbf3c;--accentbg:rgba(230,103,103,.10);--upbg:rgba(230,103,103,.14);--downbg:rgba(60,191,60,.14);--notebg:#2a261b;--amber:#d9a21b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px;counter-reset:sec}
+header h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--text2);font-size:13px}
+h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px;counter-increment:sec}
+h2::before{content:counter(sec);display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;border:1px solid var(--line);border-radius:7px;font-size:12px;color:var(--text2);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.lead{border:1px solid rgba(208,59,59,.55)}
+@media (prefers-color-scheme:dark){.lead{border-color:rgba(230,103,103,.6)}}
+:root[data-theme="dark"] .lead{border-color:rgba(230,103,103,.6)}
+.tone{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:12.5px;color:var(--text2)}
+.main{font-size:17px;font-weight:700;margin:10px 0 6px}
+.sub{font-size:13.5px;color:var(--text2);margin:0 0 14px}
+.leadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.leadgrid>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k{font-size:12px;color:var(--text2)}
+.v{font-size:21px;font-weight:700}
+.c{font-size:12.5px;color:var(--text2)}
+.quote{border-left:3px solid var(--up);background:rgba(208,59,59,.06);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px}
+.quote p{margin:4px 0}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--text2)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.tile .l{font-size:12px;color:var(--text2)}
+.tile .n{font-size:20px;font-weight:700}
+.tile .d{font-size:13px}
+.tile .s{font-size:11.5px;color:var(--text2)}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.verdict>div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.verdict .t{font-size:17px;font-weight:700;margin:2px 0 4px}
+.verdict .b{font-size:12.5px;color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{font-size:12px;color:var(--text2);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th.n,td.n{text-align:right;white-space:nowrap}
+.dir{font-weight:700;white-space:nowrap}
+.tw{overflow-x:auto}
+.small{font-size:12px;color:var(--text2);margin:6px 2px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:12px}
+.ev.strong{border-left:4px solid var(--up)}.ev.weak{border-left:4px solid var(--down)}.ev.mixed{border-left:4px solid var(--text2)}
+.ev .hd{padding:15px 18px 0}
+.ev .hd h3{font-size:16px;margin:8px 0 6px}
+.ev .hd p{font-size:13.5px;margin:0 0 12px}
+.ev .rel{border-top:1px solid var(--line);background:var(--accentbg);padding:12px 18px;font-size:13.5px}
+.ev .rel.none{background:transparent;color:var(--text2)}
+.lb{display:block;font-size:11.5px;color:var(--text2);margin-bottom:2px}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 10px;margin-right:4px;border:1px solid var(--line);color:var(--text2)}
+.chip.s{background:var(--upbg);color:var(--up);border:none;font-weight:700}
+.chip.w{background:var(--downbg);color:var(--down);border:none;font-weight:700}
+.chip.m{font-weight:700}
+.note{background:var(--notebg);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:11px 14px;font-size:13.5px;margin-top:12px}
+.note p{margin:4px 0}
+ul.disc{margin:0;padding-left:20px;font-size:14px}
+ul.disc li{margin:6px 0}
+footer{margin-top:30px;font-size:12px;color:var(--text2)}
+footer h3{font-size:13px;margin:14px 0 4px;color:var(--text2)}
+footer p{margin:2px 0}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.leadgrid,.verdict{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>台股盤前晨報｜2026/12/29（二）</h1>
+<p>前一交易日 12/28（一）｜美股 12/28（一）收盤｜夜盤 12/28 15:00～12/29 05:00｜非結算日、不套用結算收斂假設</p>
+</header>
+
+<h2>今日結論</h2>
+<div class="card lead">
+<span class="tone">定調：震盪</span>
+<p class="main">夜盤 <span class="up">+1.70%</span> 帶動<span class="up">開高</span>，但美股三大指數收黑、AI 伺服器<span class="down">重挫</span>，收盤方向交給台積電能否守住 2,140。</p>
+<p class="sub">費半逆勢漲是設備股撐出來的，台積電 ADR 平盤、明確弱於費半；晶片管制法案 1/2 自動生效、中方揚言反制，加上川普「台灣就是中國」言論，今天開高後的賣壓才是真正的資訊。</p>
+<div class="leadgrid">
+<div><div class="k">加權開盤預估</div><div class="v up">37,950～38,100</div><div class="c">前收 37,870｜中值約 38,030</div></div>
+<div><div class="k">台積電開盤預估</div><div class="v up">2,130～2,150</div><div class="c">前收 2,120｜收盤不給方向</div></div>
+<div><div class="k">持股 12 檔收盤方向</div><div class="v">強 0 · 弱 2 · 平 0 · 不給 10</div><div class="c">弱：3231、2376（AI 組裝）</div></div>
+</div>
+<div class="quote">
+<p><b>一句話：</b>今天是「台積電與設備股撐指數、AI 伺服器拖後腿」的分裂盤——你佔 43.9% 的 AI 伺服器／電源組，組裝端轉弱、電源端分歧，組合大概率跑輸指數。</p>
+<p><b>最該盯：</b>09:00～09:15 台積電能否守住 2,140；跌回 2,120 以下，開高走低就成立。</p>
+</div>
+</div>
+
+<h2>關鍵數據看板</h2>
+<div class="tiles">
+<div class="tile"><div class="l">台指期夜盤終盤</div><div class="n">38,627</div><div class="d up">▲644（+1.70%）</div><div class="s">收在高檔，但盤中曾跌破參考價 493 點</div></div>
+<div class="tile"><div class="l">加權前日收</div><div class="n">37,870.34</div><div class="d down">▼169.68（−0.45%）</div><div class="s">盤中曾跌 831 點後收復</div></div>
+<div class="tile"><div class="l">費半 SOX</div><div class="n">9,825.07</div><div class="d up">+0.84%</div><div class="s">設備股領漲，半導體逆勢</div></div>
+<div class="tile"><div class="l">TSM ADR 溢價</div><div class="n">+8.55%</div><div class="d mute">ADR −0.02%｜溢價持平</div><div class="s">弱於費半 0.86pp：台積電是落後者</div></div>
+<div class="tile"><div class="l">S&amp;P 500</div><div class="n">7,418.97</div><div class="d down">−0.16%</div><div class="s">Nasdaq −0.38%，科技巨頭收黑</div></div>
+<div class="tile"><div class="l">美 10 年期殖利率</div><div class="n">5.036%</div><div class="d up">+0.8bp</div><div class="s">52 週高 5.364% 未破；1 月升息機率約 85%</div></div>
+<div class="tile"><div class="l">WTI 原油</div><div class="n">79.89</div><div class="d down">−1.3%</div><div class="s">塑化沒有油價支撐</div></div>
+<div class="tile"><div class="l">VIX</div><div class="n">15.43</div><div class="d up">+4.1%</div><div class="s">兩源不一（另報 15.69），避險小升</div></div>
+</div>
+
+<h2>籌碼與過熱</h2>
+<div class="verdict">
+<div><div class="k">過熱程度</div><div class="t down">不過熱，深度超跌</div><div class="b">季線乖離 −10.86%，與前日 −10.80% 大致持平，沒有升溫也沒有修復；超跌只用來提醒「不追空」，不當成限跌理由。</div></div>
+<div><div class="k">籌碼結構</div><div class="t up">中性偏多</div><div class="b">外資現貨連四買、台指期小幅回補、融資減 26.6 億去槓桿、融券大減；唯一扣分是 12/28 廣度 260:735，中小型股被重殺。</div></div>
+</div>
+<div class="tw"><table>
+<tr><th>項目</th><th class="n">數值</th><th class="n">變化</th><th>判讀</th></tr>
+<tr><td>季線乖離</td><td class="n">−10.86%</td><td class="n">前日 −10.80%</td><td>深度超跌，水位持平</td></tr>
+<tr><td>融資餘額</td><td class="n">4,177.34 億</td><td class="n down">−26.62 億</td><td>下跌日融資減，籌碼變乾淨</td></tr>
+<tr><td>外資台指期淨空（大台當量）</td><td class="n">−98,007 口</td><td class="n">回補 408 口</td><td>水位仍深，但偏空程度小幅鬆動</td></tr>
+<tr><td>外資現貨買賣超</td><td class="n up">+17.06 億</td><td class="n">連四買</td><td>小買，方向延續但力道弱</td></tr>
+<tr><td>漲跌家數</td><td class="n">260 : 735</td><td class="n">前日 651 : 321</td><td>單日轉弱，未達連兩日警語門檻</td></tr>
+</table></div>
+<p class="small">資料時點：12/28 官方盤後（證交所 BFI82U、MI_MARGN、MI_INDEX、FMTQIK；期交所未平倉）。籌碼三項完整取得，定調未因資料缺失收一格。</p>
+
+<h2>今天發生了什麼：5 件事與產業影響</h2>
+
+<div class="ev weak"><div class="hd">
+<span class="chip w">AI 伺服器組裝・轉弱</span><span class="chip m">族群內部分歧</span>
+<h3>DELL −3.27%、SMCI −3.43% 重挫，但電源端 VRT +1.09%</h3>
+<p>這不是 AI 需求消失，而是「融資端」出問題：FT 報導 OpenAI 營收成長放緩、輝達與 Meta 的信用違約交換價差創高，市場開始折價 AI 資本支出能否繼續靠舉債撐。組裝廠毛利最薄、最先被殺；電源與散熱屬基礎建設，反而有買盤。兩個方向相反的訊號不能平均成一個「小跌」。</p>
+</div><div class="rel"><span class="lb">關係到你的持股</span><b>2376 技嘉（9.36%）、3231 緯創（10.17%）</b>合計 19.5% 直接受壓，今天兩檔給「弱」。電源側的 <b>2308 台達電（21.49%）、6412 群電（2.86%）</b>因 GaN 對照股方向相反，不給方向。3231 是全組合最接近翻正的部位，但今天不是翻正的日子。</div></div>
+
+<div class="ev mixed"><div class="hd">
+<span class="chip m">IC 設計／晶圓代工・無法判斷</span><span class="chip m">出口管制</span><span class="chip m">地緣政治</span>
+<h3>晶片管制法案 1/2 自動生效，中方揚言反制；川普兩度暗指「台灣就是中國」</h3>
+<p>法案限制先進 AI 晶片與設備輸中，壓縮的是 ASIC 與設計服務在中國的市場；北京的報復牌（傳擴大稀土管制、甚至延伸到含中國稀土的設備）則打在整條供應鏈的擴產時程。川普言論是台股特有的風險溢價，夜盤一度跌到 37,490 就是在反映它——但隨後收復，代表市場目前選擇「先觀望」。</p>
+</div><div class="rel"><span class="lb">關係到你的持股</span><b>3661 世芯-KY（17.29%）、2454 聯發科（7.42%）</b>合計 24.7% 最直接；AVGO +1.44% 但 MRVL、QCOM 都在 ±1% 內，不給方向。3661 昨天已重挫、今天沒有可靠的反彈訊號。<b>2330 台積電（6.79%）</b>的地緣風險是 ADR 平盤的原因之一。</div></div>
+
+<div class="ev strong"><div class="hd">
+<span class="chip s">半導體設備／封測・轉強</span><span class="chip m">技術性反彈</span>
+<h3>ASML +4.28%、LRCX +3.84%、TER +3.50%，費半逆勢收漲 0.84%</h3>
+<p>設備股連跌後在法案「落地」當天反彈，屬利空出盡式的空頭回補；測試設備 TER 同步走強，帶動封測。日月光 ADR 換算台股價高出昨收約 3%，主要是台北昨天先跌出來的，所以封測開盤偏高的機率大。</p>
+</div><div class="rel"><span class="lb">關係到你的持股</span><b>2449 京元電子（9.00%）</b>開盤偏高機會大，但封測對照股漲幅未達 4% 門檻，收盤不給方向。設備股本身你沒有持有——今天美股最強的這條線，組合幾乎沒有曝險，這是跑輸的主因之一。</div></div>
+
+<div class="ev mixed"><div class="hd">
+<span class="chip m">權值股・無法判斷</span><span class="chip m">ETF 換股</span>
+<h3>00929 換股：納入台積電、群聯，剔除緯創、鴻海、廣達、聯電</h3>
+<p>大型高息 ETF 換股會帶來被動買賣盤，納入者有買盤、剔除者有賣壓，而且賣壓集中在生效日前後，與基本面無關。生效日本次未查到，所以只當成「這幾天的額外籌碼壓力」看待。</p>
+</div><div class="rel"><span class="lb">關係到你的持股</span><b>3231 緯創（10.17%）</b>被剔除，與今天美股組裝股重挫疊加；<b>2330 台積電（6.79%）</b>被納入，是個股期夜盤 +1.27% 之外的另一個支撐。</div></div>
+
+<div class="ev weak"><div class="hd">
+<span class="chip w">記憶體・轉弱</span><span class="chip m">政策</span>
+<h3>美國防部將長鑫存儲移出軍事企業清單，美光 −1.83%、SK 海力士 ADR −2.37%</h3>
+<p>中國最大 DRAM 廠若能向美國客戶出貨、或取得設備，會直接衝擊記憶體報價的「缺貨溢價」。今年 AI 硬體行情的一大支柱是記憶體漲價，這條線鬆動會擴散到整個 AI 硬體的估值情緒。</p>
+</div><div class="rel none"><span class="lb">關係到你的持股</span>無直接持股。但它說明今天 AI 硬體裡只有設備股有買盤，記憶體與組裝都在被殺——不要把指數開高誤讀成電子股全面回溫。</div></div>
+
+<h2>產業轉強轉弱一覽</h2>
+<div class="tw"><table>
+<tr><th>產業</th><th>今日</th><th>為什麼</th><th>我的持股</th></tr>
+<tr><td>半導體設備</td><td class="dir up">轉強</td><td>ASML +4.28%、LRCX +3.84%、KLAC +2.28%、AMAT +2.17%</td><td>無</td></tr>
+<tr><td>晶圓代工</td><td class="dir up">偏強</td><td>台積電個股期夜盤 +1.27%、00929 納入；ADR 平盤弱於費半</td><td><b>2330</b></td></tr>
+<tr><td>功率半導體／主動元件</td><td class="dir up">偏強</td><td>DIOD +2.20%、NXPI +1.66%、STM +1.23%；強茂 12/28 +0.7%</td><td>無</td></tr>
+<tr><td>散熱（水冷板／均熱片）</td><td class="dir up">偏強</td><td>奇鋐 12/28 +4.73%、健策 +3.96%；VRT +1.09%</td><td>無（間接連 2308、2376、3231）</td></tr>
+<tr><td>封測</td><td class="dir mute">不給方向</td><td>AMKR +1.86%、ASX +0.65%，未達 4% 門檻；日月光 ADR 溢價擴大，開盤偏高</td><td><b>2449</b></td></tr>
+<tr><td>測試介面／探針卡</td><td class="dir mute">不給方向</td><td>TER +3.50% 偏多，但矽格 12/28 −3.1% 且遭 00929 剔除</td><td>間接連 <b>2449、3661</b></td></tr>
+<tr><td>IC 設計</td><td class="dir mute">不給方向</td><td>AVGO +1.44%，MRVL +0.81%、QCOM −0.27% 兩檔在 ±1% 內</td><td><b>3661、2454</b></td></tr>
+<tr><td>CCL／載板</td><td class="dir mute">不給方向</td><td>訊號逾六成來自 AVGO 一檔，NVDA +0.01%</td><td><b>2368、2383、3037</b></td></tr>
+<tr><td>GaN／SiC 第三代半導體</td><td class="dir mute">不給方向</td><td>POWI +2.61% vs NVTS −1.13%，ON、WOLF 在 ±0.3% 內</td><td>連 <b>2308、6412</b></td></tr>
+<tr><td>被動元件</td><td class="dir mute">不給方向</td><td>VSH +1.51%，APH、TEL 在 ±1% 內；禾伸堂折價現增、華新科擴產一成</td><td><b>2327</b></td></tr>
+<tr><td>成熟製程／IDM</td><td class="dir mute">無法判斷</td><td>INTC +2.40%、UMC ADR +0.88%，但聯電遭 00929 剔除</td><td>無</td></tr>
+<tr><td>光通訊／CPO</td><td class="dir mute">無法判斷</td><td>COHR −2.10% vs LITE +0.19%；本地有輝達 CPO 出貨、矽光子國家隊題材</td><td>無</td></tr>
+<tr><td>蘋果鏈</td><td class="dir mute">不給方向</td><td>AAPL −0.55%，未達 1%</td><td>無</td></tr>
+<tr><td>玻纖布／玻纖紗</td><td class="dir mute">中性</td><td>無明顯異動（台玻 12/28 −0.7%、南亞 −1.6%）</td><td>連 <b>2383、3037</b></td></tr>
+<tr><td>重電／電網</td><td class="dir mute">中性</td><td>無明顯異動（華城 −0.2%、中興電 +1.1%；ETN +0.24%）</td><td>無</td></tr>
+<tr><td>金融</td><td class="dir mute">不給方向</td><td>10 年債 5.036% 小升、1 月升息機率高，利差與風險偏好方向相反，只描述</td><td>無</td></tr>
+<tr><td>AI 伺服器與散熱電源</td><td class="dir down">偏弱</td><td>組裝 DELL −3.27%、SMCI −3.43%；電源 VRT +1.09% 分歧</td><td><b>2376、3231、2308、6412</b></td></tr>
+<tr><td>傳產塑化</td><td class="dir down">偏弱</td><td>WTI −1.3%、布蘭特 −0.7%；12/28 台塑化 −4.3%</td><td>無</td></tr>
+<tr><td>記憶體</td><td class="dir down">轉弱</td><td>長鑫除名軍事清單，MU −1.83%、SK 海力士 ADR −2.37%</td><td>無</td></tr>
+</table></div>
+
+<h2>我的持股：今日開盤</h2>
+<div class="tw"><table>
+<tr><th>標的</th><th class="n">佔比</th><th class="n">前收</th><th class="n">開盤估</th><th>收盤方向</th><th>一句話</th></tr>
+<tr><td><b>2308 台達電</b></td><td class="n">21.49%</td><td class="n">1,045</td><td class="n">1,015～1,055</td><td class="dir mute">不給方向</td><td>電源側 VRT 偏多，但 GaN 對照股方向相反；1,005 是近兩日守住的低點。</td></tr>
+<tr><td><b>3661 世芯-KY</b></td><td class="n">17.29%</td><td class="n">3,810</td><td class="n">3,695～3,860</td><td class="dir mute">不給方向</td><td>昨天重挫後殘餘賣壓仍在，法案直接打 ASIC；AVGO 一檔反彈撐不起整組。</td></tr>
+<tr><td><b>3231 緯創</b></td><td class="n">10.17%</td><td class="n">146.5</td><td class="n">142.5～146.5</td><td class="dir down">弱</td><td>DELL、SMCI 重挫又遭 00929 剔除；最接近翻正的一檔，但今天不是翻正的日子。</td></tr>
+<tr><td><b>2376 技嘉</b></td><td class="n">9.36%</td><td class="n">250.5</td><td class="n">243～251</td><td class="dir down">弱</td><td>昨天逆勢大漲是組合最強，今天美股組裝股回吐，255 前高附近了結賣壓重。</td></tr>
+<tr><td><b>2449 京元電子</b></td><td class="n">9.00%</td><td class="n">160.5</td><td class="n">154～163</td><td class="dir mute">不給方向</td><td>TER、日月光 ADR 偏多，開盤偏高機會大；但封測未達給方向門檻。</td></tr>
+<tr><td><b>2454 聯發科</b></td><td class="n">7.42%</td><td class="n">3,475</td><td class="n">3,370～3,500</td><td class="dir mute">不給方向</td><td>QCOM、MRVL 都在 ±1% 內；1/5 除息（每股 24.5）已在 5 日窗口內。</td></tr>
+<tr><td><b>2330 台積電</b></td><td class="n">6.79%</td><td class="n">2,120</td><td class="n">2,130～2,150</td><td class="dir mute">開盤強／收盤不給</td><td>個股期夜盤 +1.27% 且獲 00929 納入；ADR 弱於費半，2,120 是多空分界。</td></tr>
+<tr><td><b>2368 金像電</b></td><td class="n">6.44%</td><td class="n">603</td><td class="n">579～610</td><td class="dir mute">不給方向</td><td>CCL 訊號幾乎全靠 AVGO 一檔，撐不起族群方向。</td></tr>
+<tr><td><b>2327 國巨</b></td><td class="n">3.67%</td><td class="n">327</td><td class="n">317～330</td><td class="dir mute">不給方向</td><td>同業折價現增、擴產一成，被動元件供給面轉鬆；長期套牢、反彈需要時間。</td></tr>
+<tr><td><b>3037 欣興</b></td><td class="n">2.95%</td><td class="n">553</td><td class="n">531～558</td><td class="dir mute">不給方向</td><td>跟 CCL 同步；昨天盤中低點 528 是下方參考。</td></tr>
+<tr><td><b>6412 群電</b></td><td class="n">2.86%</td><td class="n">53.5</td><td class="n">51.4～54.0</td><td class="dir mute">不給方向</td><td>與台達電同屬電源，GaN 對照分歧；近兩日在 53～54.8 窄幅整理。</td></tr>
+<tr><td><b>2383 台光電</b></td><td class="n">2.55%</td><td class="n">3,185</td><td class="n">3,058～3,220</td><td class="dir mute">不給方向</td><td>昨天盤中一度跌破 3,000 又收回，波動仍大，無美股直接對照。</td></tr>
+</table></div>
+<div class="note">
+<p><b>組合層級：</b>AI 伺服器／電源佔 43.9%（其中組裝 19.5% 今天判弱）、ASIC／IC 佔 24.7%（不給方向），100% 電子。</p>
+<p><b>結構盲點：</b>今天有美股強訊號的是設備股與台積電，你幾乎沒有直接曝險；指數若靠台積電撐住開高，組合大概率跑輸。過去兩個下跌日，組合跌幅約是大盤的 1.8～2.8 倍。</p>
+<p><b>跑贏的條件：</b>3661 止跌、封測反彈帶動 2449，且台達電站上 1,060。個股開盤下緣已依昨日教訓放寬到前收 −3%～−4%。主觀推估，非投資建議。</p>
+</div>
+
+<h2>起漲點追蹤（規則掃描）</h2>
+<div class="tw"><table>
+<tr><th>代號名稱</th><th>主題</th><th>狀態</th><th class="n">收盤</th><th class="n">突破價</th><th class="n">停損參考</th><th class="n">排序分</th><th>一句話</th></tr>
+<tr><td>2609 陽明</td><td>航運業</td><td class="dir mute">蓄勢</td><td class="n">59.9</td><td class="n">61.3</td><td class="n">53.6</td><td class="n">60.1</td><td>距突破 2.34%、投信連買 8 天，量比 0.77 尚未放量；與現有持股無直接關聯。</td></tr>
+<tr><td>2412 中華電</td><td>電信</td><td class="dir mute">蓄勢</td><td class="n">169.0</td><td class="n">174.5</td><td class="n">157.5</td><td class="n">68.0</td><td>距突破 3.25%、20MA 乖離僅 0.72%，量比 0.56 偏冷；與現有持股無直接關聯。</td></tr>
+<tr><td>2603 長榮</td><td>傳產與其他</td><td class="dir mute">潛伏</td><td class="n">255.5</td><td class="n">271.0</td><td class="n">233.0</td><td class="n">61.6</td><td>距突破 6.07%、投信連買 4 天，5 日 +1.59%；與現有持股無直接關聯。</td></tr>
+<tr><td>1476 儒鴻</td><td>紡織纖維</td><td class="dir mute">蓄勢</td><td class="n">379.0</td><td class="n">405.5</td><td class="n">359.5</td><td class="n">66.3</td><td>距突破 6.99%、投信連買 10 天，但量比 0.34 很冷；與現有持股無直接關聯。</td></tr>
+<tr><td>3533 嘉澤</td><td>連接器/機構件</td><td class="dir mute">潛伏</td><td class="n">1,725</td><td class="n">1,875</td><td class="n">1,365</td><td class="n">31.8</td><td>距突破 8.7%、外資連買 4 天、1 檔 ETF 參與；AI 伺服器連接器，與 2376、3231 同一需求鏈。</td></tr>
+</table></div>
+<p class="small">觀察池 177 檔／起漲 1／觀察中 9／已發動 30｜資料日 2026-12-28（前一交易日）。起漲的 2379 瑞昱非高分訊號，依規則不列表；觀察中另有 3661 世芯-KY（潛伏、距突破 26.5%）。掃描檔警告：歷史回填有多筆「找不到價格」，屬回填用、不影響今日訊號。持股無任何一檔被標為已發動。</p>
+<p class="small">這是規則掃描的結果，不是選股推薦；回測顯示中位數約 0、勝率約五成、報酬右偏（少數大贏拉高平均），且 2026Q4 樣本為負。只當觀察清單用。</p>
+
+<h2>今日紀律提醒</h2>
+<ul class="disc">
+<li><b>開盤後先看賣壓：</b>跳空開高時，真正的資訊在 09:00～09:15 的賣壓；台積電守 2,140、站上 2,157 才算開高站穩。</li>
+<li><b>兩段式觀察：</b>(A) 開盤 60 分鐘內跌破 37,870（前收），30 分鐘內收回視為洗盤；(B) 12:30 後跌破 37,807（10 日線）才算收盤轉弱。</li>
+<li><b>關鍵價位：</b>大盤支撐 37,870／37,807、壓力 38,274（5 日線）／38,560；台積電多空分界 2,120，壓力 2,157、2,180。</li>
+<li><b>今日非結算日</b>（1 月合約 1/20 結算），不套用結算收斂假設；夜盤正價差溫和，期貨沒有提供額外的上衝動能。</li>
+<li><b>未來 5 個交易日：</b>12/31 凌晨 FOMC 會議紀要；12/31 封關、1/1 休市；1/2 晶片管制法案自動生效；1/5 聯發科除息 24.5 元；00929 換股生效日待確認（3231 剔除、2330 納入）。</li>
+</ul>
+
+<footer>
+<h3>資料時點</h3>
+<p>美股、ADR、商品：12/28 美東收盤（台北 12/29 05:00 後）；台指期與台積電個股期夜盤：12/29 05:00 終盤；台股籌碼：12/28 官方盤後；匯率 USD/TWD 33.06（12/29 07:24）。</p>
+<h3>本次未取得</h3>
+<p>Goodinfo 大盤頁（除權息與股東會清單沿用前次）、上櫃族群個股（穩懋、雙鴻、穎崴、台半、富喬等）12/28 收盤、00929 換股生效日。主要數據皆以內建瀏覽器直取官方頁面，上述項目因時間預算未逐一補齊。VIX 兩來源數值不一（15.43／15.69）。</p>
+<h3>資料來源</h3>
+<p>臺灣期貨交易所（期貨每日交易行情、三大法人未平倉）、臺灣證券交易所（三大法人、信用交易、每日收盤行情、市場成交資訊）、Yahoo Finance（美股、指數、商品、匯率）、鉅亨網（台股、美股、能源新聞）、本機起漲點掃描檔。</p>
+<h3>免責聲明</h3>
+<p>本報告由 AI 整理，僅供研究參考，不構成投資建議；產業歸因屬市場共識性推論，非唯一定論；開盤與收盤估計皆為主觀判斷。</p>
+</footer>
+</div>
+</body>
+</html>
